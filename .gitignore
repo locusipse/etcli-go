@@ -3,12 +3,18 @@
 .idea/
 .vscode/
 *.swp
+*.swo
 *~
 
 # Local settings an agent or person keeps for this clone only.
 .claude/settings.local.json
 
 # Go build and test outputs.
+/dist/
 *.test
 *.out
 coverage.txt
+
+# Zig generator outputs
+.zig-cache/
+zig-out/
