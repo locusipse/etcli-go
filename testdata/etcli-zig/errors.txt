@@ -1,0 +1,98 @@
+typo-subcommand	error: unknown subcommand (got tsak) [in: tool]; did you mean task?
+invalid-choice-suggestion	error: invalid value: --fmt (got jsn); did you mean json?
+group-mutually-exclusive	error: flag group violation: output (mutually_exclusive) [--json, --yaml] [in: tool optional]
+empty-argv	error: unknown subcommand [in: tool]
+program-name-only	help
+bare-group	help task
+bare-group-alias	help task
+help-flag	help task add
+help-after-dashdash	error: too many positional arguments (got --help)
+help-as-flag-value	help
+subcommand-no-suggestion	error: unknown subcommand (got zzzzzzzz) [in: tool]
+subcommand-nested	error: unknown subcommand (got nope) [in: task]; did you mean done?
+subcommand-nested-suggestion	error: unknown subcommand (got don) [in: task]; did you mean done?
+subcommand-alias-suggestion	error: unknown subcommand (got tas) [in: tool]; did you mean task?
+subcommand-after-flag-value	ok task_add
+subcommand-after-flag-value-unknown	error: missing subcommand [in: tool]
+subcommand-word-after-flags	error: unknown subcommand (got nope) [in: tool]
+missing-subcommand-group	error: missing subcommand [in: task]
+missing-subcommand-root	error: missing subcommand [in: tool]
+missing-subcommand-dashdash	error: missing subcommand [in: tool]
+version-flag-not-builtin	error: missing subcommand [in: tool]
+version-word-not-builtin	error: unknown subcommand (got version) [in: tool]
+empty-token-skipped	help task
+unknown-flag-suggestion	error: unknown flag (got --titel); did you mean --title?
+unknown-flag-suggestion-equals	error: unknown flag (got --titel=x); did you mean --title?
+unknown-flag-no-suggestion	error: unknown flag (got --zzzzzzzzzz)
+unknown-flag-short	error: unknown flag (got -z); did you mean -v?
+unknown-flag-short-suggestion	error: unknown flag (got -U); did you mean -v?
+unknown-flag-bundle	error: unknown flag (got -vz); did you mean -v?
+unknown-flag-bundle-nonbool	error: unknown flag (got -vT); did you mean -v?
+unknown-flag-negated-count	error: unknown flag (got --no-debug)
+unknown-flag-alias-suggestion	error: unknown flag (got --nam); did you mean --name?
+unknown-flag-before-subcommand	error: unknown flag (got --bogus)
+missing-value	error: flag missing value: --title
+missing-value-short	error: flag missing value: --title
+missing-value-flag-of-leaf-as-subcommand	error: flag missing value: --title
+invalid-int	error: invalid value: --priority (got abc)
+invalid-int-empty	error: invalid value: --priority (got )
+invalid-int-float	error: invalid value: --priority (got 1.5)
+invalid-int-attached	error: invalid value: --priority (got 9x)
+invalid-float	error: invalid value: --rate (got fast)
+invalid-duration	error: invalid value: --wait (got 1h30m)
+invalid-duration-fraction	error: invalid value: --wait (got 1.5h)
+invalid-duration-sign	error: invalid value: --wait (got -5s)
+invalid-bool-inline	error: invalid value: --force (got maybe)
+invalid-choice-no-suggestion	error: invalid value: --fmt (got zzzzzz)
+invalid-choice-case	error: invalid value: --fmt (got JSON)
+invalid-list-choice	error: invalid value: --kind (got alpa); did you mean alpha?
+invalid-validator-message	error: invalid value (must not contain spaces): --title (got a b)
+invalid-validator-inline	error: invalid value (must not contain spaces): --title (got a b)
+invalid-validator-short	error: invalid value (must not contain spaces): --title (got a b)
+invalid-validator-before-kind	error: invalid value (too long): --code (got 12345)
+invalid-positional-int	error: invalid value: <id> (got x)
+invalid-positional-validator	error: invalid value (too long): <id> (got 12345)
+invalid-positional-bool	error: invalid value: <flag> (got maybe)
+invalid-positional-duration	error: invalid value: <wait> (got 5x)
+invalid-positional-float	error: invalid value: <ratio> (got nope)
+missing-required	error: required flag missing: --when
+missing-required-before-positional	error: required flag missing: --when
+missing-required-positional	error: required positional missing: <id>
+missing-required-positional-pair	error: required positional missing: <left>
+too-many-positionals	error: too many positional arguments (got extra)
+too-many-positionals-second	error: too many positional arguments (got c)
+too-many-after-dashdash	error: too many positional arguments (got -x)
+duplicate-flag	error: flag specified more than once: --title
+duplicate-flag-mixed-spellings	error: flag specified more than once: --title
+duplicate-flag-alias	error: flag specified more than once: --title
+duplicate-bool	error: flag specified more than once: --verbose
+duplicate-bool-bundle	error: flag specified more than once: --verbose
+duplicate-negation	error: flag specified more than once: --force
+duplicate-short-attached	error: flag specified more than once: --title
+group-required-one-none	error: flag group violation: need-one (required_one) [--a, --b] [in: tool pick]
+group-exactly-one-none	error: flag group violation: one-of (required_exactly_one) [--x, --y] [in: tool pick]
+group-exactly-one-two	error: flag group violation: one-of (required_exactly_one) [--x, --y] [in: tool pick]
+group-required-before-positional	error: flag group violation: need-one (required_one) [--a, --b] [in: tool pick]
+group-negation-counts	error: flag group violation: output (mutually_exclusive) [--json, --yaml] [in: tool optional]
+group-inline-bool-counts	error: flag group violation: output (mutually_exclusive) [--json, --yaml] [in: tool optional]
+ok-simple	ok task_add
+ok-alias	ok task_add
+ok-bundle	ok task_add
+ok-count-equals	ok solo
+ok-negative-positional	ok num
+ok-negative-float-after-dashdash	ok num
+error-negative-float-no-dashdash	error: unknown flag (got -1.5)
+ok-subcommand-after-positional	ok pair
+ok-rest	ok take
+ok-skip	ok skip
+ok-loose-unknown	ok loose
+loose-swallows-positional	error: required positional missing: <word>
+ok-loose-unknown-then-flag	error: required positional missing: <word>
+ok-hidden	ok secret
+ok-deprecated	ok old
+ok-leaf-with-children-bare	ok both
+ok-leaf-with-children	ok both_child
+ok-dashdash-help-positional	ok take
+ok-single-dash-positional	ok pair
+empty-flag-value	error: invalid value: --fmt (got )
+empty-flag-value-separate	ok task_add

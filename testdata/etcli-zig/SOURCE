@@ -1,0 +1,30 @@
+These files are etcli-zig's actual output, which etcli-go's agreement tests
+compare its own output with, byte for byte.
+
+Source: locusipse/etcli-zig, commit 7944eca835e2baf347a62fe3d7d41e86418bab39
+(zig 0.17.1).
+
+help/*.txt
+    Copied unchanged from integration_tests/snapshots/help/ of that commit:
+    tool.txt, inherited-parent.txt and inherited-leaf.txt, the plain help
+    pages of its snapshot trees (integration_tests/snapshot_tree.zig).
+
+help.frames, errors.txt, env.txt
+    Written by generator/main.zig, a program that depends on etcli-zig by path
+    and prints what etcli-zig itself produces for the trees that
+    agreement_test.go rebuilds in Go: help pages for the snapshot trees and a
+    feature tree (plain, coloured, compact, with hidden and deprecated
+    entries shown or left out), the error line or outcome of cli.parse for each
+    argv case, and the argv cli.withEnv returns for each environment case.
+    help.frames holds one frame per page: a line "@@@ <name> <byte length>",
+    the page, and a newline. errors.txt and env.txt hold one case per line,
+    "<name><TAB><outcome>".
+
+    The generator is built outside both repositories, with
+    build.zig and build.zig.zon in generator/ (the dependency path
+    pointing at an etcli-zig checkout at that commit and main.zig in src/):
+
+        zig build && ./zig-out/bin/agree > out.txt
+
+    and out.txt is split into the three files. To regenerate after etcli-zig
+    changes, rebuild the Go trees in agreement_test.go to match.

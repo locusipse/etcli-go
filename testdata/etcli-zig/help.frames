@@ -1,0 +1,2753 @@
+@@@ tool plain 460
+tool
+
+  Snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  run, r          Run target
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+
+FLAG GROUPS:
+  display             at least one required: --verbose, --color — Choose at least one display control.
+
+@@@ tool color 528
+tool
+
+  Snapshot tool
+
+[1mUSAGE:[0m
+  tool [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36mrun, r[0m          Run target
+
+[1mFLAGS:[0m
+  [36m--verbose, -v[0m         (bool) default=false — Verbose output
+  [36m--debug, -d[0m           (count) (repeatable) — Increase debug verbosity (repeatable)
+  [36m--color[0m               (auto|always|never) default="auto" — When to colorize output
+
+[1mFLAG GROUPS:[0m
+  display             at least one required: --verbose, --color — Choose at least one display control.
+
+@@@ tool w40 441
+tool
+
+  Snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  run, r
+      Run target
+
+FLAGS:
+  --verbose, -v   (bool) default=false
+      Verbose output
+  --debug, -d     (count) (repeatable)
+      Increase debug verbosity (repeatable)
+  --color         (auto|always|never) default="auto"
+      When to colorize output
+
+FLAG GROUPS:
+  display       at least one required: --verbose, --color
+      Choose at least one display control.
+
+@@@ tool w48 441
+tool
+
+  Snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  run, r
+      Run target
+
+FLAGS:
+  --verbose, -v   (bool) default=false
+      Verbose output
+  --debug, -d     (count) (repeatable)
+      Increase debug verbosity (repeatable)
+  --color         (auto|always|never) default="auto"
+      When to colorize output
+
+FLAG GROUPS:
+  display       at least one required: --verbose, --color
+      Choose at least one display control.
+
+@@@ tool w49 460
+tool
+
+  Snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  run, r          Run target
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+
+FLAG GROUPS:
+  display             at least one required: --verbose, --color — Choose at least one display control.
+
+@@@ tool hidden 460
+tool
+
+  Snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  run, r          Run target
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+
+FLAG GROUPS:
+  display             at least one required: --verbose, --color — Choose at least one display control.
+
+@@@ tool nodep 460
+tool
+
+  Snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  run, r          Run target
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+
+FLAG GROUPS:
+  display             at least one required: --verbose, --color — Choose at least one display control.
+
+@@@ tool color-w40-hidden 509
+tool
+
+  Snapshot tool
+
+[1mUSAGE:[0m
+  tool [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36mrun, r[0m
+      Run target
+
+[1mFLAGS:[0m
+  [36m--verbose, -v[0m   (bool) default=false
+      Verbose output
+  [36m--debug, -d[0m     (count) (repeatable)
+      Increase debug verbosity (repeatable)
+  [36m--color[0m         (auto|always|never) default="auto"
+      When to colorize output
+
+[1mFLAG GROUPS:[0m
+  display       at least one required: --verbose, --color
+      Choose at least one display control.
+
+@@@ tool hidden-nodep 460
+tool
+
+  Snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  run, r          Run target
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+
+FLAG GROUPS:
+  display             at least one required: --verbose, --color — Choose at least one display control.
+
+@@@ tool run plain 975
+run
+
+  Run target
+
+USAGE:
+  run [flags] <target> [label]
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+  --name, --target-name (string) — Target name
+  --format, -f          (json|text|yaml) default="text" — Output format
+  --rate                (float) default=1.5 — Sampling rate
+  --interval            (duration) default=10m — Poll interval
+  --config              (path) — Config file path
+  --tag                 (string) (repeatable) — Repeatable tag
+  --host                (string) — Target host (dynamic)
+
+FLAG GROUPS:
+  run-input           at least one required: --name, --host — Choose at least one target input.
+
+POSITIONAL ARGUMENTS:
+  <target>        (string) — Target id
+  <label>         (string) optional default="none" — Optional label
+
+@@@ tool run color 1097
+run
+
+  Run target
+
+[1mUSAGE:[0m
+  run [flags] <target> [label]
+
+[1mFLAGS:[0m
+  [36m--verbose, -v[0m         (bool) default=false — Verbose output
+  [36m--debug, -d[0m           (count) (repeatable) — Increase debug verbosity (repeatable)
+  [36m--color[0m               (auto|always|never) default="auto" — When to colorize output
+  [36m--name, --target-name[0m (string) — Target name
+  [36m--format, -f[0m          (json|text|yaml) default="text" — Output format
+  [36m--rate[0m                (float) default=1.5 — Sampling rate
+  [36m--interval[0m            (duration) default=10m — Poll interval
+  [36m--config[0m              (path) — Config file path
+  [36m--tag[0m                 (string) (repeatable) — Repeatable tag
+  [36m--host[0m                (string) — Target host (dynamic)
+
+[1mFLAG GROUPS:[0m
+  run-input           at least one required: --name, --host — Choose at least one target input.
+
+[1mPOSITIONAL ARGUMENTS:[0m
+  <target>        (string) — Target id
+  <label>         (string) optional default="none" — Optional label
+
+@@@ tool run w40 926
+run
+
+  Run target
+
+USAGE:
+  run [flags] <target> [label]
+
+FLAGS:
+  --verbose, -v   (bool) default=false
+      Verbose output
+  --debug, -d     (count) (repeatable)
+      Increase debug verbosity (repeatable)
+  --color         (auto|always|never) default="auto"
+      When to colorize output
+  --name, --target-name  (string)
+      Target name
+  --format, -f    (json|text|yaml) default="text"
+      Output format
+  --rate          (float) default=1.5
+      Sampling rate
+  --interval      (duration) default=10m
+      Poll interval
+  --config        (path)
+      Config file path
+  --tag           (string) (repeatable)
+      Repeatable tag
+  --host          (string)
+      Target host (dynamic)
+
+FLAG GROUPS:
+  run-input     at least one required: --name, --host
+      Choose at least one target input.
+
+POSITIONAL ARGUMENTS:
+  <target>  (string) — Target id
+  <label>   (string) optional default="none" — Optional label
+
+@@@ tool run w48 926
+run
+
+  Run target
+
+USAGE:
+  run [flags] <target> [label]
+
+FLAGS:
+  --verbose, -v   (bool) default=false
+      Verbose output
+  --debug, -d     (count) (repeatable)
+      Increase debug verbosity (repeatable)
+  --color         (auto|always|never) default="auto"
+      When to colorize output
+  --name, --target-name  (string)
+      Target name
+  --format, -f    (json|text|yaml) default="text"
+      Output format
+  --rate          (float) default=1.5
+      Sampling rate
+  --interval      (duration) default=10m
+      Poll interval
+  --config        (path)
+      Config file path
+  --tag           (string) (repeatable)
+      Repeatable tag
+  --host          (string)
+      Target host (dynamic)
+
+FLAG GROUPS:
+  run-input     at least one required: --name, --host
+      Choose at least one target input.
+
+POSITIONAL ARGUMENTS:
+  <target>  (string) — Target id
+  <label>   (string) optional default="none" — Optional label
+
+@@@ tool run w49 975
+run
+
+  Run target
+
+USAGE:
+  run [flags] <target> [label]
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+  --name, --target-name (string) — Target name
+  --format, -f          (json|text|yaml) default="text" — Output format
+  --rate                (float) default=1.5 — Sampling rate
+  --interval            (duration) default=10m — Poll interval
+  --config              (path) — Config file path
+  --tag                 (string) (repeatable) — Repeatable tag
+  --host                (string) — Target host (dynamic)
+
+FLAG GROUPS:
+  run-input           at least one required: --name, --host — Choose at least one target input.
+
+POSITIONAL ARGUMENTS:
+  <target>        (string) — Target id
+  <label>         (string) optional default="none" — Optional label
+
+@@@ tool run hidden 975
+run
+
+  Run target
+
+USAGE:
+  run [flags] <target> [label]
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+  --name, --target-name (string) — Target name
+  --format, -f          (json|text|yaml) default="text" — Output format
+  --rate                (float) default=1.5 — Sampling rate
+  --interval            (duration) default=10m — Poll interval
+  --config              (path) — Config file path
+  --tag                 (string) (repeatable) — Repeatable tag
+  --host                (string) — Target host (dynamic)
+
+FLAG GROUPS:
+  run-input           at least one required: --name, --host — Choose at least one target input.
+
+POSITIONAL ARGUMENTS:
+  <target>        (string) — Target id
+  <label>         (string) optional default="none" — Optional label
+
+@@@ tool run nodep 975
+run
+
+  Run target
+
+USAGE:
+  run [flags] <target> [label]
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+  --name, --target-name (string) — Target name
+  --format, -f          (json|text|yaml) default="text" — Output format
+  --rate                (float) default=1.5 — Sampling rate
+  --interval            (duration) default=10m — Poll interval
+  --config              (path) — Config file path
+  --tag                 (string) (repeatable) — Repeatable tag
+  --host                (string) — Target host (dynamic)
+
+FLAG GROUPS:
+  run-input           at least one required: --name, --host — Choose at least one target input.
+
+POSITIONAL ARGUMENTS:
+  <target>        (string) — Target id
+  <label>         (string) optional default="none" — Optional label
+
+@@@ tool run color-w40-hidden 1048
+run
+
+  Run target
+
+[1mUSAGE:[0m
+  run [flags] <target> [label]
+
+[1mFLAGS:[0m
+  [36m--verbose, -v[0m   (bool) default=false
+      Verbose output
+  [36m--debug, -d[0m     (count) (repeatable)
+      Increase debug verbosity (repeatable)
+  [36m--color[0m         (auto|always|never) default="auto"
+      When to colorize output
+  [36m--name, --target-name[0m  (string)
+      Target name
+  [36m--format, -f[0m    (json|text|yaml) default="text"
+      Output format
+  [36m--rate[0m          (float) default=1.5
+      Sampling rate
+  [36m--interval[0m      (duration) default=10m
+      Poll interval
+  [36m--config[0m        (path)
+      Config file path
+  [36m--tag[0m           (string) (repeatable)
+      Repeatable tag
+  [36m--host[0m          (string)
+      Target host (dynamic)
+
+[1mFLAG GROUPS:[0m
+  run-input     at least one required: --name, --host
+      Choose at least one target input.
+
+[1mPOSITIONAL ARGUMENTS:[0m
+  <target>  (string) — Target id
+  <label>   (string) optional default="none" — Optional label
+
+@@@ tool run hidden-nodep 975
+run
+
+  Run target
+
+USAGE:
+  run [flags] <target> [label]
+
+FLAGS:
+  --verbose, -v         (bool) default=false — Verbose output
+  --debug, -d           (count) (repeatable) — Increase debug verbosity (repeatable)
+  --color               (auto|always|never) default="auto" — When to colorize output
+  --name, --target-name (string) — Target name
+  --format, -f          (json|text|yaml) default="text" — Output format
+  --rate                (float) default=1.5 — Sampling rate
+  --interval            (duration) default=10m — Poll interval
+  --config              (path) — Config file path
+  --tag                 (string) (repeatable) — Repeatable tag
+  --host                (string) — Target host (dynamic)
+
+FLAG GROUPS:
+  run-input           at least one required: --name, --host — Choose at least one target input.
+
+POSITIONAL ARGUMENTS:
+  <target>        (string) — Target id
+  <label>         (string) optional default="none" — Optional label
+
+@@@ inherited plain 183
+tool
+
+  Inherited help snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  group           Parent command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+
+@@@ inherited color 225
+tool
+
+  Inherited help snapshot tool
+
+[1mUSAGE:[0m
+  tool [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36mgroup[0m           Parent command
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=false — Global flag
+
+@@@ inherited w40 175
+tool
+
+  Inherited help snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  group
+      Parent command
+
+FLAGS:
+  --global, -g    (bool) default=false
+      Global flag
+
+@@@ inherited w48 175
+tool
+
+  Inherited help snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  group
+      Parent command
+
+FLAGS:
+  --global, -g    (bool) default=false
+      Global flag
+
+@@@ inherited w49 183
+tool
+
+  Inherited help snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  group           Parent command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+
+@@@ inherited hidden 183
+tool
+
+  Inherited help snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  group           Parent command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+
+@@@ inherited nodep 183
+tool
+
+  Inherited help snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  group           Parent command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+
+@@@ inherited color-w40-hidden 217
+tool
+
+  Inherited help snapshot tool
+
+[1mUSAGE:[0m
+  tool [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36mgroup[0m
+      Parent command
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=false
+      Global flag
+
+@@@ inherited hidden-nodep 183
+tool
+
+  Inherited help snapshot tool
+
+USAGE:
+  tool [flags] <command>
+
+COMMANDS:
+  group           Parent command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+
+@@@ inherited group plain 336
+group
+
+  Parent command
+
+USAGE:
+  group [flags] <command>
+
+COMMANDS:
+  run             Leaf command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+
+FLAG GROUPS:
+  group-scope         at least one required: --global, --profile — Choose a global or profile scope.
+
+@@@ inherited group color 395
+group
+
+  Parent command
+
+[1mUSAGE:[0m
+  group [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36mrun[0m             Leaf command
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=false — Global flag
+  [36m--profile[0m             (string) — Profile name
+
+[1mFLAG GROUPS:[0m
+  group-scope         at least one required: --global, --profile — Choose a global or profile scope.
+
+@@@ inherited group w40 318
+group
+
+  Parent command
+
+USAGE:
+  group [flags] <command>
+
+COMMANDS:
+  run
+      Leaf command
+
+FLAGS:
+  --global, -g    (bool) default=false
+      Global flag
+  --profile       (string)
+      Profile name
+
+FLAG GROUPS:
+  group-scope   at least one required: --global, --profile
+      Choose a global or profile scope.
+
+@@@ inherited group w48 318
+group
+
+  Parent command
+
+USAGE:
+  group [flags] <command>
+
+COMMANDS:
+  run
+      Leaf command
+
+FLAGS:
+  --global, -g    (bool) default=false
+      Global flag
+  --profile       (string)
+      Profile name
+
+FLAG GROUPS:
+  group-scope   at least one required: --global, --profile
+      Choose a global or profile scope.
+
+@@@ inherited group w49 336
+group
+
+  Parent command
+
+USAGE:
+  group [flags] <command>
+
+COMMANDS:
+  run             Leaf command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+
+FLAG GROUPS:
+  group-scope         at least one required: --global, --profile — Choose a global or profile scope.
+
+@@@ inherited group hidden 336
+group
+
+  Parent command
+
+USAGE:
+  group [flags] <command>
+
+COMMANDS:
+  run             Leaf command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+
+FLAG GROUPS:
+  group-scope         at least one required: --global, --profile — Choose a global or profile scope.
+
+@@@ inherited group nodep 336
+group
+
+  Parent command
+
+USAGE:
+  group [flags] <command>
+
+COMMANDS:
+  run             Leaf command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+
+FLAG GROUPS:
+  group-scope         at least one required: --global, --profile — Choose a global or profile scope.
+
+@@@ inherited group color-w40-hidden 377
+group
+
+  Parent command
+
+[1mUSAGE:[0m
+  group [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36mrun[0m
+      Leaf command
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=false
+      Global flag
+  [36m--profile[0m       (string)
+      Profile name
+
+[1mFLAG GROUPS:[0m
+  group-scope   at least one required: --global, --profile
+      Choose a global or profile scope.
+
+@@@ inherited group hidden-nodep 336
+group
+
+  Parent command
+
+USAGE:
+  group [flags] <command>
+
+COMMANDS:
+  run             Leaf command
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+
+FLAG GROUPS:
+  group-scope         at least one required: --global, --profile — Choose a global or profile scope.
+
+@@@ inherited group run plain 339
+group run
+
+  Leaf command
+
+USAGE:
+  group run [flags]
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+  --count, -c           (int) default=1 — Run count
+
+FLAG GROUPS:
+  leaf-scope          exactly one required: --profile, --count — Choose exactly one leaf scope.
+
+@@@ inherited group run color 390
+group run
+
+  Leaf command
+
+[1mUSAGE:[0m
+  group run [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=false — Global flag
+  [36m--profile[0m             (string) — Profile name
+  [36m--count, -c[0m           (int) default=1 — Run count
+
+[1mFLAG GROUPS:[0m
+  leaf-scope          exactly one required: --profile, --count — Choose exactly one leaf scope.
+
+@@@ inherited group run w40 323
+group run
+
+  Leaf command
+
+USAGE:
+  group run [flags]
+
+FLAGS:
+  --global, -g    (bool) default=false
+      Global flag
+  --profile       (string)
+      Profile name
+  --count, -c     (int) default=1
+      Run count
+
+FLAG GROUPS:
+  leaf-scope    exactly one required: --profile, --count
+      Choose exactly one leaf scope.
+
+@@@ inherited group run w48 323
+group run
+
+  Leaf command
+
+USAGE:
+  group run [flags]
+
+FLAGS:
+  --global, -g    (bool) default=false
+      Global flag
+  --profile       (string)
+      Profile name
+  --count, -c     (int) default=1
+      Run count
+
+FLAG GROUPS:
+  leaf-scope    exactly one required: --profile, --count
+      Choose exactly one leaf scope.
+
+@@@ inherited group run w49 339
+group run
+
+  Leaf command
+
+USAGE:
+  group run [flags]
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+  --count, -c           (int) default=1 — Run count
+
+FLAG GROUPS:
+  leaf-scope          exactly one required: --profile, --count — Choose exactly one leaf scope.
+
+@@@ inherited group run hidden 339
+group run
+
+  Leaf command
+
+USAGE:
+  group run [flags]
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+  --count, -c           (int) default=1 — Run count
+
+FLAG GROUPS:
+  leaf-scope          exactly one required: --profile, --count — Choose exactly one leaf scope.
+
+@@@ inherited group run nodep 339
+group run
+
+  Leaf command
+
+USAGE:
+  group run [flags]
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+  --count, -c           (int) default=1 — Run count
+
+FLAG GROUPS:
+  leaf-scope          exactly one required: --profile, --count — Choose exactly one leaf scope.
+
+@@@ inherited group run color-w40-hidden 374
+group run
+
+  Leaf command
+
+[1mUSAGE:[0m
+  group run [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=false
+      Global flag
+  [36m--profile[0m       (string)
+      Profile name
+  [36m--count, -c[0m     (int) default=1
+      Run count
+
+[1mFLAG GROUPS:[0m
+  leaf-scope    exactly one required: --profile, --count
+      Choose exactly one leaf scope.
+
+@@@ inherited group run hidden-nodep 339
+group run
+
+  Leaf command
+
+USAGE:
+  group run [flags]
+
+FLAGS:
+  --global, -g          (bool) default=false — Global flag
+  --profile             (string) — Profile name
+  --count, -c           (int) default=1 — Run count
+
+FLAG GROUPS:
+  leaf-scope          exactly one required: --profile, --count — Choose exactly one leaf scope.
+
+@@@ feat plain 473
+feat
+
+  Long lead-in of the root.
+  Second line, indented.
+
+USAGE:
+  feat [flags] <command>
+
+COMMANDS:
+  alpha, a, al    Alpha command
+  gamma           Deprecated command (deprecated; use alpha; legacy)
+  delta           Group command
+  epsilon, eps, e 
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat color 560
+feat
+
+  Long lead-in of the root.
+  Second line, indented.
+
+[1mUSAGE:[0m
+  feat [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36malpha, a, al[0m    Alpha command
+  [36mgamma[0m           Deprecated command (deprecated; use alpha; legacy)
+  [36mdelta[0m           Group command
+  [36mepsilon, eps, e[0m 
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat w40 455
+feat
+
+  Long lead-in of the root.
+  Second line, indented.
+
+USAGE:
+  feat [flags] <command>
+
+COMMANDS:
+  alpha, a, al
+      Alpha command
+  gamma (deprecated; use alpha; legacy)
+      Deprecated command
+  delta
+      Group command
+  epsilon, eps, e
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat w48 455
+feat
+
+  Long lead-in of the root.
+  Second line, indented.
+
+USAGE:
+  feat [flags] <command>
+
+COMMANDS:
+  alpha, a, al
+      Alpha command
+  gamma (deprecated; use alpha; legacy)
+      Deprecated command
+  delta
+      Group command
+  epsilon, eps, e
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat w49 473
+feat
+
+  Long lead-in of the root.
+  Second line, indented.
+
+USAGE:
+  feat [flags] <command>
+
+COMMANDS:
+  alpha, a, al    Alpha command
+  gamma           Deprecated command (deprecated; use alpha; legacy)
+  delta           Group command
+  epsilon, eps, e 
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat hidden 558
+feat
+
+  Long lead-in of the root.
+  Second line, indented.
+
+USAGE:
+  feat [flags] <command>
+
+COMMANDS:
+  alpha, a, al    Alpha command
+  beta            Hidden command
+  gamma           Deprecated command (deprecated; use alpha; legacy)
+  delta           Group command
+  epsilon, eps, e 
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat nodep 309
+feat
+
+  Long lead-in of the root.
+  Second line, indented.
+
+USAGE:
+  feat [flags] <command>
+
+COMMANDS:
+  alpha, a, al    Alpha command
+  delta           Group command
+  epsilon, eps, e 
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+
+@@@ feat color-w40-hidden 636
+feat
+
+  Long lead-in of the root.
+  Second line, indented.
+
+[1mUSAGE:[0m
+  feat [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36malpha, a, al[0m
+      Alpha command
+  [36mbeta[0m
+      Hidden command
+  [36mgamma[0m (deprecated; use alpha; legacy)
+      Deprecated command
+  [36mdelta[0m
+      Group command
+  [36mepsilon, eps, e[0m
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat hidden-nodep 394
+feat
+
+  Long lead-in of the root.
+  Second line, indented.
+
+USAGE:
+  feat [flags] <command>
+
+COMMANDS:
+  alpha, a, al    Alpha command
+  beta            Hidden command
+  delta           Group command
+  epsilon, eps, e 
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+
+@@@ feat alpha plain 1971
+alpha
+
+Long alpha description.
+  Indented line.
+
+USAGE:
+  alpha [flags] <src> [dst] [n] [t] [flag] [a-long-positional-name]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --out, -o, --output, --dest  (string) — Output file
+  --size                (int) default=-3 — Size
+  --ratio               (float) default=2 — Ratio
+  --limit               (float) default=0.125
+  --timeout             (duration) default=90s — Timeout
+  --delay               (duration) default=1500ms — Delay
+  --zero                (duration) default=0s
+  --hour                (duration) default=2h
+  --tiny                (duration) default=1234ns
+  --mode                (a|b|c) default="b" — Mode
+  --path                (path) default="/tmp/x" — Path
+  --label               (string) default="hi" — Label
+  --names               (string) (repeatable) — Names
+  --on                  (bool) default=true — On
+  --need                (string) required — Needed
+  --maybe               (int)
+  --legacy              (string) — Legacy flag (deprecated; use --out; old)
+  --gone                (bool) (deprecated; removed soon)
+  --moved               (bool) (deprecated; use --on)
+  --a-very-long-flag-name-here, -x, --also-long-alias  (string) — Long label
+
+FLAG GROUPS:
+  g1                  mutually exclusive: --out, --label — Pick one.
+  g2                  exactly one required: --need, --maybe
+  a-very-long-group-name  at least one required: --mode, --path — Long group.
+
+POSITIONAL ARGUMENTS:
+  <src>           (path) — Source
+  <dst>           (string) optional default="out" — Destination
+  <n>             (int) optional default=7
+  <t>             (duration) optional default=2h — Time
+  <flag>          (bool) optional
+  <a-long-positional-name>  (float) optional — Long
+
+@@@ feat alpha color 2210
+alpha
+
+Long alpha description.
+  Indented line.
+
+[1mUSAGE:[0m
+  alpha [flags] <src> [dst] [n] [t] [flag] [a-long-positional-name]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+  [36m--out, -o, --output, --dest[0m  (string) — Output file
+  [36m--size[0m                (int) default=-3 — Size
+  [36m--ratio[0m               (float) default=2 — Ratio
+  [36m--limit[0m               (float) default=0.125
+  [36m--timeout[0m             (duration) default=90s — Timeout
+  [36m--delay[0m               (duration) default=1500ms — Delay
+  [36m--zero[0m                (duration) default=0s
+  [36m--hour[0m                (duration) default=2h
+  [36m--tiny[0m                (duration) default=1234ns
+  [36m--mode[0m                (a|b|c) default="b" — Mode
+  [36m--path[0m                (path) default="/tmp/x" — Path
+  [36m--label[0m               (string) default="hi" — Label
+  [36m--names[0m               (string) (repeatable) — Names
+  [36m--on[0m                  (bool) default=true — On
+  [36m--need[0m                (string) required — Needed
+  [36m--maybe[0m               (int)
+  [36m--legacy[0m              (string) — Legacy flag (deprecated; use --out; old)
+  [36m--gone[0m                (bool) (deprecated; removed soon)
+  [36m--moved[0m               (bool) (deprecated; use --on)
+  [36m--a-very-long-flag-name-here, -x, --also-long-alias[0m  (string) — Long label
+
+[1mFLAG GROUPS:[0m
+  g1                  mutually exclusive: --out, --label — Pick one.
+  g2                  exactly one required: --need, --maybe
+  a-very-long-group-name  at least one required: --mode, --path — Long group.
+
+[1mPOSITIONAL ARGUMENTS:[0m
+  <src>           (path) — Source
+  <dst>           (string) optional default="out" — Destination
+  <n>             (int) optional default=7
+  <t>             (duration) optional default=2h — Time
+  <flag>          (bool) optional
+  <a-long-positional-name>  (float) optional — Long
+
+@@@ feat alpha w40 1839
+alpha
+
+Long alpha description.
+  Indented line.
+
+USAGE:
+  alpha [flags] <src> [dst] [n] [t] [flag] [a-long-positional-name]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --out, -o, --output, --dest  (string)
+      Output file
+  --size          (int) default=-3
+      Size
+  --ratio         (float) default=2
+      Ratio
+  --limit         (float) default=0.125
+  --timeout       (duration) default=90s
+      Timeout
+  --delay         (duration) default=1500ms
+      Delay
+  --zero          (duration) default=0s
+  --hour          (duration) default=2h
+  --tiny          (duration) default=1234ns
+  --mode          (a|b|c) default="b"
+      Mode
+  --path          (path) default="/tmp/x"
+      Path
+  --label         (string) default="hi"
+      Label
+  --names         (string) (repeatable)
+      Names
+  --on            (bool) default=true
+      On
+  --need          (string) required
+      Needed
+  --maybe         (int)
+  --legacy        (string)
+      Legacy flag (deprecated; use --out; old)
+  --gone          (bool) (deprecated; removed soon)
+  --moved         (bool) (deprecated; use --on)
+  --a-very-long-flag-name-here, -x, --also-long-alias  (string)
+      Long label
+
+FLAG GROUPS:
+  g1            mutually exclusive: --out, --label
+      Pick one.
+  g2            exactly one required: --need, --maybe
+  a-very-long-group-name  at least one required: --mode, --path
+      Long group.
+
+POSITIONAL ARGUMENTS:
+  <src>     (path) — Source
+  <dst>     (string) optional default="out" — Destination
+  <n>       (int) optional default=7
+  <t>       (duration) optional default=2h — Time
+  <flag>    (bool) optional
+  <a-long-positional-name>  (float) optional — Long
+
+@@@ feat alpha w48 1839
+alpha
+
+Long alpha description.
+  Indented line.
+
+USAGE:
+  alpha [flags] <src> [dst] [n] [t] [flag] [a-long-positional-name]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --out, -o, --output, --dest  (string)
+      Output file
+  --size          (int) default=-3
+      Size
+  --ratio         (float) default=2
+      Ratio
+  --limit         (float) default=0.125
+  --timeout       (duration) default=90s
+      Timeout
+  --delay         (duration) default=1500ms
+      Delay
+  --zero          (duration) default=0s
+  --hour          (duration) default=2h
+  --tiny          (duration) default=1234ns
+  --mode          (a|b|c) default="b"
+      Mode
+  --path          (path) default="/tmp/x"
+      Path
+  --label         (string) default="hi"
+      Label
+  --names         (string) (repeatable)
+      Names
+  --on            (bool) default=true
+      On
+  --need          (string) required
+      Needed
+  --maybe         (int)
+  --legacy        (string)
+      Legacy flag (deprecated; use --out; old)
+  --gone          (bool) (deprecated; removed soon)
+  --moved         (bool) (deprecated; use --on)
+  --a-very-long-flag-name-here, -x, --also-long-alias  (string)
+      Long label
+
+FLAG GROUPS:
+  g1            mutually exclusive: --out, --label
+      Pick one.
+  g2            exactly one required: --need, --maybe
+  a-very-long-group-name  at least one required: --mode, --path
+      Long group.
+
+POSITIONAL ARGUMENTS:
+  <src>     (path) — Source
+  <dst>     (string) optional default="out" — Destination
+  <n>       (int) optional default=7
+  <t>       (duration) optional default=2h — Time
+  <flag>    (bool) optional
+  <a-long-positional-name>  (float) optional — Long
+
+@@@ feat alpha w49 1971
+alpha
+
+Long alpha description.
+  Indented line.
+
+USAGE:
+  alpha [flags] <src> [dst] [n] [t] [flag] [a-long-positional-name]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --out, -o, --output, --dest  (string) — Output file
+  --size                (int) default=-3 — Size
+  --ratio               (float) default=2 — Ratio
+  --limit               (float) default=0.125
+  --timeout             (duration) default=90s — Timeout
+  --delay               (duration) default=1500ms — Delay
+  --zero                (duration) default=0s
+  --hour                (duration) default=2h
+  --tiny                (duration) default=1234ns
+  --mode                (a|b|c) default="b" — Mode
+  --path                (path) default="/tmp/x" — Path
+  --label               (string) default="hi" — Label
+  --names               (string) (repeatable) — Names
+  --on                  (bool) default=true — On
+  --need                (string) required — Needed
+  --maybe               (int)
+  --legacy              (string) — Legacy flag (deprecated; use --out; old)
+  --gone                (bool) (deprecated; removed soon)
+  --moved               (bool) (deprecated; use --on)
+  --a-very-long-flag-name-here, -x, --also-long-alias  (string) — Long label
+
+FLAG GROUPS:
+  g1                  mutually exclusive: --out, --label — Pick one.
+  g2                  exactly one required: --need, --maybe
+  a-very-long-group-name  at least one required: --mode, --path — Long group.
+
+POSITIONAL ARGUMENTS:
+  <src>           (path) — Source
+  <dst>           (string) optional default="out" — Destination
+  <n>             (int) optional default=7
+  <t>             (duration) optional default=2h — Time
+  <flag>          (bool) optional
+  <a-long-positional-name>  (float) optional — Long
+
+@@@ feat alpha hidden 2144
+alpha
+
+Long alpha description.
+  Indented line.
+
+USAGE:
+  alpha [flags] <src> [dst] [n] [t] [flag] [a-long-positional-name]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --out, -o, --output, --dest  (string) — Output file
+  --size                (int) default=-3 — Size
+  --ratio               (float) default=2 — Ratio
+  --limit               (float) default=0.125
+  --timeout             (duration) default=90s — Timeout
+  --delay               (duration) default=1500ms — Delay
+  --zero                (duration) default=0s
+  --hour                (duration) default=2h
+  --tiny                (duration) default=1234ns
+  --mode                (a|b|c) default="b" — Mode
+  --path                (path) default="/tmp/x" — Path
+  --label               (string) default="hi" — Label
+  --names               (string) (repeatable) — Names
+  --on                  (bool) default=true — On
+  --need                (string) required — Needed
+  --maybe               (int)
+  --secret              (string) — Secret flag
+  --legacy              (string) — Legacy flag (deprecated; use --out; old)
+  --gone                (bool) (deprecated; removed soon)
+  --moved               (bool) (deprecated; use --on)
+  --a-very-long-flag-name-here, -x, --also-long-alias  (string) — Long label
+
+FLAG GROUPS:
+  g1                  mutually exclusive: --out, --label — Pick one.
+  g2                  exactly one required: --need, --maybe
+  g3                  at least one required: --secret — Hidden group.
+  a-very-long-group-name  at least one required: --mode, --path — Long group.
+
+POSITIONAL ARGUMENTS:
+  <src>           (path) — Source
+  <dst>           (string) optional default="out" — Destination
+  <n>             (int) optional default=7
+  <t>             (duration) optional default=2h — Time
+  <flag>          (bool) optional
+  <a-long-positional-name>  (float) optional — Long
+
+@@@ feat alpha nodep 1686
+alpha
+
+Long alpha description.
+  Indented line.
+
+USAGE:
+  alpha [flags] <src> [dst] [n] [t] [flag] [a-long-positional-name]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --out, -o, --output, --dest  (string) — Output file
+  --size                (int) default=-3 — Size
+  --ratio               (float) default=2 — Ratio
+  --limit               (float) default=0.125
+  --timeout             (duration) default=90s — Timeout
+  --delay               (duration) default=1500ms — Delay
+  --zero                (duration) default=0s
+  --hour                (duration) default=2h
+  --tiny                (duration) default=1234ns
+  --mode                (a|b|c) default="b" — Mode
+  --path                (path) default="/tmp/x" — Path
+  --label               (string) default="hi" — Label
+  --names               (string) (repeatable) — Names
+  --on                  (bool) default=true — On
+  --need                (string) required — Needed
+  --maybe               (int)
+  --a-very-long-flag-name-here, -x, --also-long-alias  (string) — Long label
+
+FLAG GROUPS:
+  g1                  mutually exclusive: --out, --label — Pick one.
+  g2                  exactly one required: --need, --maybe
+  a-very-long-group-name  at least one required: --mode, --path — Long group.
+
+POSITIONAL ARGUMENTS:
+  <src>           (path) — Source
+  <dst>           (string) optional default="out" — Destination
+  <n>             (int) optional default=7
+  <t>             (duration) optional default=2h — Time
+  <flag>          (bool) optional
+  <a-long-positional-name>  (float) optional — Long
+
+@@@ feat alpha color-w40-hidden 2257
+alpha
+
+Long alpha description.
+  Indented line.
+
+[1mUSAGE:[0m
+  alpha [flags] <src> [dst] [n] [t] [flag] [a-long-positional-name]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  [36m--out, -o, --output, --dest[0m  (string)
+      Output file
+  [36m--size[0m          (int) default=-3
+      Size
+  [36m--ratio[0m         (float) default=2
+      Ratio
+  [36m--limit[0m         (float) default=0.125
+  [36m--timeout[0m       (duration) default=90s
+      Timeout
+  [36m--delay[0m         (duration) default=1500ms
+      Delay
+  [36m--zero[0m          (duration) default=0s
+  [36m--hour[0m          (duration) default=2h
+  [36m--tiny[0m          (duration) default=1234ns
+  [36m--mode[0m          (a|b|c) default="b"
+      Mode
+  [36m--path[0m          (path) default="/tmp/x"
+      Path
+  [36m--label[0m         (string) default="hi"
+      Label
+  [36m--names[0m         (string) (repeatable)
+      Names
+  [36m--on[0m            (bool) default=true
+      On
+  [36m--need[0m          (string) required
+      Needed
+  [36m--maybe[0m         (int)
+  [36m--secret[0m        (string)
+      Secret flag
+  [36m--legacy[0m        (string)
+      Legacy flag (deprecated; use --out; old)
+  [36m--gone[0m          (bool) (deprecated; removed soon)
+  [36m--moved[0m         (bool) (deprecated; use --on)
+  [36m--a-very-long-flag-name-here, -x, --also-long-alias[0m  (string)
+      Long label
+
+[1mFLAG GROUPS:[0m
+  g1            mutually exclusive: --out, --label
+      Pick one.
+  g2            exactly one required: --need, --maybe
+  g3            at least one required: --secret
+      Hidden group.
+  a-very-long-group-name  at least one required: --mode, --path
+      Long group.
+
+[1mPOSITIONAL ARGUMENTS:[0m
+  <src>     (path) — Source
+  <dst>     (string) optional default="out" — Destination
+  <n>       (int) optional default=7
+  <t>       (duration) optional default=2h — Time
+  <flag>    (bool) optional
+  <a-long-positional-name>  (float) optional — Long
+
+@@@ feat alpha hidden-nodep 1859
+alpha
+
+Long alpha description.
+  Indented line.
+
+USAGE:
+  alpha [flags] <src> [dst] [n] [t] [flag] [a-long-positional-name]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --out, -o, --output, --dest  (string) — Output file
+  --size                (int) default=-3 — Size
+  --ratio               (float) default=2 — Ratio
+  --limit               (float) default=0.125
+  --timeout             (duration) default=90s — Timeout
+  --delay               (duration) default=1500ms — Delay
+  --zero                (duration) default=0s
+  --hour                (duration) default=2h
+  --tiny                (duration) default=1234ns
+  --mode                (a|b|c) default="b" — Mode
+  --path                (path) default="/tmp/x" — Path
+  --label               (string) default="hi" — Label
+  --names               (string) (repeatable) — Names
+  --on                  (bool) default=true — On
+  --need                (string) required — Needed
+  --maybe               (int)
+  --secret              (string) — Secret flag
+  --a-very-long-flag-name-here, -x, --also-long-alias  (string) — Long label
+
+FLAG GROUPS:
+  g1                  mutually exclusive: --out, --label — Pick one.
+  g2                  exactly one required: --need, --maybe
+  g3                  at least one required: --secret — Hidden group.
+  a-very-long-group-name  at least one required: --mode, --path — Long group.
+
+POSITIONAL ARGUMENTS:
+  <src>           (path) — Source
+  <dst>           (string) optional default="out" — Destination
+  <n>             (int) optional default=7
+  <t>             (duration) optional default=2h — Time
+  <flag>          (bool) optional
+  <a-long-positional-name>  (float) optional — Long
+
+@@@ feat beta plain 264
+beta
+
+  Hidden command
+
+USAGE:
+  beta [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat beta color 307
+beta
+
+  Hidden command
+
+[1mUSAGE:[0m
+  beta [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat beta w40 252
+beta
+
+  Hidden command
+
+USAGE:
+  beta [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat beta w48 252
+beta
+
+  Hidden command
+
+USAGE:
+  beta [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat beta w49 264
+beta
+
+  Hidden command
+
+USAGE:
+  beta [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat beta hidden 316
+beta
+
+  Hidden command
+
+USAGE:
+  beta [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat beta nodep 169
+beta
+
+  Hidden command
+
+USAGE:
+  beta [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+
+@@@ feat beta color-w40-hidden 352
+beta
+
+  Hidden command
+
+[1mUSAGE:[0m
+  beta [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat beta hidden-nodep 221
+beta
+
+  Hidden command
+
+USAGE:
+  beta [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+
+@@@ feat gamma plain 270
+gamma
+
+  Deprecated command
+
+USAGE:
+  gamma [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat gamma color 313
+gamma
+
+  Deprecated command
+
+[1mUSAGE:[0m
+  gamma [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat gamma w40 258
+gamma
+
+  Deprecated command
+
+USAGE:
+  gamma [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat gamma w48 258
+gamma
+
+  Deprecated command
+
+USAGE:
+  gamma [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat gamma w49 270
+gamma
+
+  Deprecated command
+
+USAGE:
+  gamma [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat gamma hidden 322
+gamma
+
+  Deprecated command
+
+USAGE:
+  gamma [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat gamma nodep 175
+gamma
+
+  Deprecated command
+
+USAGE:
+  gamma [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+
+@@@ feat gamma color-w40-hidden 358
+gamma
+
+  Deprecated command
+
+[1mUSAGE:[0m
+  gamma [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat gamma hidden-nodep 227
+gamma
+
+  Deprecated command
+
+USAGE:
+  gamma [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+
+@@@ feat delta plain 412
+delta
+
+  Group command
+
+USAGE:
+  delta [flags] <command>
+
+COMMANDS:
+  dx              Leaf x
+  dy              Deprecated leaf (deprecated; gone)
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+
+@@@ feat delta color 490
+delta
+
+  Group command
+
+[1mUSAGE:[0m
+  delta [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36mdx[0m              Leaf x
+  [36mdy[0m              Deprecated leaf (deprecated; gone)
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+  [36m--dflag[0m               (string) — Group flag
+
+@@@ feat delta w40 382
+delta
+
+  Group command
+
+USAGE:
+  delta [flags] <command>
+
+COMMANDS:
+  dx
+      Leaf x
+  dy (deprecated; gone)
+      Deprecated leaf
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --dflag         (string)
+      Group flag
+
+@@@ feat delta w48 382
+delta
+
+  Group command
+
+USAGE:
+  delta [flags] <command>
+
+COMMANDS:
+  dx
+      Leaf x
+  dy (deprecated; gone)
+      Deprecated leaf
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --dflag         (string)
+      Group flag
+
+@@@ feat delta w49 412
+delta
+
+  Group command
+
+USAGE:
+  delta [flags] <command>
+
+COMMANDS:
+  dx              Leaf x
+  dy              Deprecated leaf (deprecated; gone)
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+
+@@@ feat delta hidden 494
+delta
+
+  Group command
+
+USAGE:
+  delta [flags] <command>
+
+COMMANDS:
+  dx              Leaf x
+  dy              Deprecated leaf (deprecated; gone)
+  dz, zz          Hidden leaf
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+
+@@@ feat delta nodep 264
+delta
+
+  Group command
+
+USAGE:
+  delta [flags] <command>
+
+COMMANDS:
+  dx              Leaf x
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --dflag               (string) — Group flag
+
+@@@ feat delta color-w40-hidden 553
+delta
+
+  Group command
+
+[1mUSAGE:[0m
+  delta [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36mdx[0m
+      Leaf x
+  [36mdy[0m (deprecated; gone)
+      Deprecated leaf
+  [36mdz, zz[0m
+      Hidden leaf
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  [36m--dflag[0m         (string)
+      Group flag
+
+@@@ feat delta hidden-nodep 346
+delta
+
+  Group command
+
+USAGE:
+  delta [flags] <command>
+
+COMMANDS:
+  dx              Leaf x
+  dz, zz          Hidden leaf
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --dflag               (string) — Group flag
+
+@@@ feat delta dx plain 410
+delta dx
+
+  Leaf x
+
+USAGE:
+  delta dx [flags] <item>
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+  --xflag               (int) — X flag
+
+POSITIONAL ARGUMENTS:
+  <item>          (string)
+
+@@@ feat delta dx color 479
+delta dx
+
+  Leaf x
+
+[1mUSAGE:[0m
+  delta dx [flags] <item>
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+  [36m--dflag[0m               (string) — Group flag
+  [36m--xflag[0m               (int) — X flag
+
+[1mPOSITIONAL ARGUMENTS:[0m
+  <item>          (string)
+
+@@@ feat delta dx w40 384
+delta dx
+
+  Leaf x
+
+USAGE:
+  delta dx [flags] <item>
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --dflag         (string)
+      Group flag
+  --xflag         (int)
+      X flag
+
+POSITIONAL ARGUMENTS:
+  <item>    (string)
+
+@@@ feat delta dx w48 384
+delta dx
+
+  Leaf x
+
+USAGE:
+  delta dx [flags] <item>
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --dflag         (string)
+      Group flag
+  --xflag         (int)
+      X flag
+
+POSITIONAL ARGUMENTS:
+  <item>    (string)
+
+@@@ feat delta dx w49 410
+delta dx
+
+  Leaf x
+
+USAGE:
+  delta dx [flags] <item>
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+  --xflag               (int) — X flag
+
+POSITIONAL ARGUMENTS:
+  <item>          (string)
+
+@@@ feat delta dx hidden 462
+delta dx
+
+  Leaf x
+
+USAGE:
+  delta dx [flags] <item>
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+  --xflag               (int) — X flag
+
+POSITIONAL ARGUMENTS:
+  <item>          (string)
+
+@@@ feat delta dx nodep 315
+delta dx
+
+  Leaf x
+
+USAGE:
+  delta dx [flags] <item>
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --dflag               (string) — Group flag
+  --xflag               (int) — X flag
+
+POSITIONAL ARGUMENTS:
+  <item>          (string)
+
+@@@ feat delta dx color-w40-hidden 510
+delta dx
+
+  Leaf x
+
+[1mUSAGE:[0m
+  delta dx [flags] <item>
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  [36m--dflag[0m         (string)
+      Group flag
+  [36m--xflag[0m         (int)
+      X flag
+
+[1mPOSITIONAL ARGUMENTS:[0m
+  <item>    (string)
+
+@@@ feat delta dx hidden-nodep 367
+delta dx
+
+  Leaf x
+
+USAGE:
+  delta dx [flags] <item>
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --dflag               (string) — Group flag
+  --xflag               (int) — X flag
+
+POSITIONAL ARGUMENTS:
+  <item>          (string)
+
+@@@ feat delta dy plain 321
+delta dy
+
+  Deprecated leaf
+
+USAGE:
+  delta dy [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+
+@@@ feat delta dy color 373
+delta dy
+
+  Deprecated leaf
+
+[1mUSAGE:[0m
+  delta dy [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+  [36m--dflag[0m               (string) — Group flag
+
+@@@ feat delta dy w40 305
+delta dy
+
+  Deprecated leaf
+
+USAGE:
+  delta dy [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --dflag         (string)
+      Group flag
+
+@@@ feat delta dy w48 305
+delta dy
+
+  Deprecated leaf
+
+USAGE:
+  delta dy [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --dflag         (string)
+      Group flag
+
+@@@ feat delta dy w49 321
+delta dy
+
+  Deprecated leaf
+
+USAGE:
+  delta dy [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+
+@@@ feat delta dy hidden 373
+delta dy
+
+  Deprecated leaf
+
+USAGE:
+  delta dy [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+
+@@@ feat delta dy nodep 226
+delta dy
+
+  Deprecated leaf
+
+USAGE:
+  delta dy [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --dflag               (string) — Group flag
+
+@@@ feat delta dy color-w40-hidden 414
+delta dy
+
+  Deprecated leaf
+
+[1mUSAGE:[0m
+  delta dy [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  [36m--dflag[0m         (string)
+      Group flag
+
+@@@ feat delta dy hidden-nodep 278
+delta dy
+
+  Deprecated leaf
+
+USAGE:
+  delta dy [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --dflag               (string) — Group flag
+
+@@@ feat delta dz plain 317
+delta dz
+
+  Hidden leaf
+
+USAGE:
+  delta dz [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+
+@@@ feat delta dz color 369
+delta dz
+
+  Hidden leaf
+
+[1mUSAGE:[0m
+  delta dz [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+  [36m--dflag[0m               (string) — Group flag
+
+@@@ feat delta dz w40 301
+delta dz
+
+  Hidden leaf
+
+USAGE:
+  delta dz [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --dflag         (string)
+      Group flag
+
+@@@ feat delta dz w48 301
+delta dz
+
+  Hidden leaf
+
+USAGE:
+  delta dz [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  --dflag         (string)
+      Group flag
+
+@@@ feat delta dz w49 317
+delta dz
+
+  Hidden leaf
+
+USAGE:
+  delta dz [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+
+@@@ feat delta dz hidden 369
+delta dz
+
+  Hidden leaf
+
+USAGE:
+  delta dz [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+  --dflag               (string) — Group flag
+
+@@@ feat delta dz nodep 222
+delta dz
+
+  Hidden leaf
+
+USAGE:
+  delta dz [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --dflag               (string) — Group flag
+
+@@@ feat delta dz color-w40-hidden 410
+delta dz
+
+  Hidden leaf
+
+[1mUSAGE:[0m
+  delta dz [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+  [36m--dflag[0m         (string)
+      Group flag
+
+@@@ feat delta dz hidden-nodep 274
+delta dz
+
+  Hidden leaf
+
+USAGE:
+  delta dz [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --dflag               (string) — Group flag
+
+@@@ feat epsilon plain 292
+epsilon
+
+USAGE:
+  epsilon [flags] <command>
+
+COMMANDS:
+  inner           
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon color 352
+epsilon
+
+[1mUSAGE:[0m
+  epsilon [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36minner[0m           
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon w40 269
+epsilon
+
+USAGE:
+  epsilon [flags] <command>
+
+COMMANDS:
+  inner
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon w48 269
+epsilon
+
+USAGE:
+  epsilon [flags] <command>
+
+COMMANDS:
+  inner
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon w49 292
+epsilon
+
+USAGE:
+  epsilon [flags] <command>
+
+COMMANDS:
+  inner           
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon hidden 344
+epsilon
+
+USAGE:
+  epsilon [flags] <command>
+
+COMMANDS:
+  inner           
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon nodep 197
+epsilon
+
+USAGE:
+  epsilon [flags] <command>
+
+COMMANDS:
+  inner           
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+
+@@@ feat epsilon color-w40-hidden 386
+epsilon
+
+[1mUSAGE:[0m
+  epsilon [flags] <command>
+
+[1mCOMMANDS:[0m
+  [36minner[0m
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon hidden-nodep 249
+epsilon
+
+USAGE:
+  epsilon [flags] <command>
+
+COMMANDS:
+  inner           
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+
+@@@ feat epsilon inner plain 264
+epsilon inner
+
+USAGE:
+  epsilon inner [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon inner color 307
+epsilon inner
+
+[1mUSAGE:[0m
+  epsilon inner [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m          (bool) default=true — Global flag
+  [36m--level, -l[0m           (count) (repeatable) — Level
+  [36m--old-root[0m            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon inner w40 252
+epsilon inner
+
+USAGE:
+  epsilon inner [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon inner w48 252
+epsilon inner
+
+USAGE:
+  epsilon inner [flags]
+
+FLAGS:
+  --global, -g    (bool) default=true
+      Global flag
+  --level, -l     (count) (repeatable)
+      Level
+  --old-root      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon inner w49 264
+epsilon inner
+
+USAGE:
+  epsilon inner [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon inner hidden 316
+epsilon inner
+
+USAGE:
+  epsilon inner [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+  --old-root            (string) — Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon inner nodep 169
+epsilon inner
+
+USAGE:
+  epsilon inner [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+
+@@@ feat epsilon inner color-w40-hidden 352
+epsilon inner
+
+[1mUSAGE:[0m
+  epsilon inner [flags]
+
+[1mFLAGS:[0m
+  [36m--global, -g[0m    (bool) default=true
+      Global flag
+  [36m--level, -l[0m     (count) (repeatable)
+      Level
+  [36m--hidden-root[0m   (bool)
+      Hidden root flag
+  [36m--old-root[0m      (string)
+      Old root flag (deprecated; use --global; use the new one)
+
+@@@ feat epsilon inner hidden-nodep 221
+epsilon inner
+
+USAGE:
+  epsilon inner [flags]
+
+FLAGS:
+  --global, -g          (bool) default=true — Global flag
+  --level, -l           (count) (repeatable) — Level
+  --hidden-root         (bool) — Hidden root flag
+
