@@ -16,6 +16,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   suggestions; etcli-zig's duration syntax.
 - Tests that compare help, error lines and the environment fallback with
   etcli-zig's output, in `testdata/etcli-zig/`.
+- A quickstart (`docs/quickstart.md`), seven guides (`docs/guides/`) and the
+  examples they copy from (`examples/`), as Go tests whose output is checked.
+  A test fails when a Go block or a transcript in the README or `docs/`
+  differs from its example.
 
 ### Not yet
 
