@@ -25,6 +25,9 @@ for Go. This guide adds only what is specific to this repository.
 | The environment fallback (`WithEnv`) | [env.go](env.go) |
 | `Run`, `Dispatch`, `Main`, exit codes, colour | [run.go](run.go) |
 | The tests that compare with etcli-zig, and where its output came from | [agreement_test.go](agreement_test.go), [testdata/etcli-zig/SOURCE](testdata/etcli-zig/SOURCE) |
+| A first program: install, two commands, help, an error, the test of the tree | [docs/quickstart.md](docs/quickstart.md) |
+| How to do one task: commands, flags, handlers, errors, help, organizing, testing | [docs/guides/README.md](docs/guides/README.md) |
+| The code the quickstart, guides and README copy their snippets from, and the test that keeps them in step | [examples/](examples/), [examples/snippets_test.go](examples/snippets_test.go) |
 | Building, testing, pull requests | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | What changed | [CHANGELOG.md](CHANGELOG.md) |
 | The package documentation, the first page of `go doc` | [doc.go](doc.go) |
@@ -33,6 +36,12 @@ for Go. This guide adds only what is specific to this repository.
 | Branches, commits and pull requests | [Git rules](https://github.com/locusipse/project-standards/blob/main/general/git.md) |
 
 Register every new top-level directory or document in this table.
+
+A Go block in the README or `docs/` is copied from a file in `examples/` and
+names it in the line before it (`<!-- from examples/<file>.go -->`); a
+transcript names the example whose output it shows (`<!-- output of
+examples/<file>.go -->`). Change the example first, then the document;
+`go test ./...` fails when the two differ.
 
 ## Rules
 

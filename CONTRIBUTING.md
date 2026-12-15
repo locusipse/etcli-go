@@ -22,7 +22,7 @@ go test -race ./...
 
 Run these before pushing. They are the gate: CI does not run by itself.
 
-The tests are in two groups:
+The tests are in three groups:
 
 - **Beside the code.** Checks of a tree (`check_test.go`), parsing
   (`parse_test.go`), typed handlers (`args_test.go`), the runner
@@ -33,6 +33,10 @@ The tests are in two groups:
   `testdata/etcli-zig/`; `SOURCE` names the etcli-zig commit and how the
   files were made. To follow a newer etcli-zig, regenerate the files from
   that commit, update `SOURCE` and say so in the pull request.
+- **Examples** (`examples/`). Runnable examples, one for the quickstart and one
+  for each guide, with their output checked by `go test`. `snippets_test.go`
+  fails when a Go block or a transcript in `README.md` or `docs/` differs from
+  the example it names. Change the example, then the document.
 
 ## Pull requests
 
