@@ -7,3 +7,8 @@
 
 # Local settings an agent or person keeps for this clone only.
 .claude/settings.local.json
+
+# Go build and test outputs.
+*.test
+*.out
+coverage.txt
