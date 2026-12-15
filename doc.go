@@ -1,8 +1,7 @@
 // Package etcli parses a program's command line against a tree of commands,
 // flags, positionals and flag groups, and renders help and error lines for
-// it. It is the Go sibling of etcli-zig and etcli-cpp: a Go program and a Zig
-// or C++ program with the same tree take the same command lines, print the
-// same help and fail with the same error lines and exit codes.
+// it. It is the Go sibling of etcli-zig and etcli-cpp and has the same shape as
+// both. Its help and error output is tested byte for byte against etcli-zig's.
 //
 // A program declares its tree as Go values (Cmd, Flag, Positional,
 // FlagGroup) and gives each command a handler made with Handle, whose

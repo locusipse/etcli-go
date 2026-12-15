@@ -38,7 +38,7 @@ The tests are in two groups:
 
 - One logical change per pull request, on a branch named by intent
   (`feat/`, `fix/`, `ref/`, `docs/`, `test/`, `build/`).
-- Add an entry under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md) for any
+- Add an entry under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for any
   change a user can see.
 - Give the result of the commands above in the pull request.
 - Say when a change breaks compatibility: the exported API, a help line, an

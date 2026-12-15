@@ -6,10 +6,11 @@ parses a command line against the tree, fills a struct of the program's own,
 and writes the help and the error lines.
 
 It is the Go sibling of [etcli-zig](https://github.com/locusipse/etcli-zig)
-and [etcli-cpp](https://github.com/locusipse/etcli-cpp). A Go, a Zig and a C++
-program with the same tree take the same command lines, print the same help
-byte for byte and fail with the same error lines and exit codes. The
-agreement is tested against etcli-zig's own output.
+and [etcli-cpp](https://github.com/locusipse/etcli-cpp). It has the same shape
+as both: a tree of commands, flags, positionals and flag groups, with the
+same command lines, help and error lines. The help and error output is tested
+byte for byte against etcli-zig's own output; it is not compared with
+etcli-cpp.
 
 It does not generate shell completions, man pages or a command schema yet,
 and it has no dependency beyond the Go standard library.
@@ -82,7 +83,8 @@ is the exported form of the flag or positional (`--dry-run` is `DryRun`);
 a tag, `etcli:"--other"`, binds another name. A pointer field is absent when
 the flag is absent, a plain field holds its default or is required, a
 `[]string` takes a list or the rest of the line, and an `int` counts. The
-doc comment of the package lists every type.
+table of field types is in the documentation of `Handle`
+(`go doc github.com/locusipse/etcli-go Handle`).
 
 ```text
 $ tool greet -n 2 ana

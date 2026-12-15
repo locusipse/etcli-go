@@ -27,6 +27,9 @@ for Go. This guide adds only what is specific to this repository.
 | The tests that compare with etcli-zig, and where its output came from | [agreement_test.go](agreement_test.go), [testdata/etcli-zig/SOURCE](testdata/etcli-zig/SOURCE) |
 | Building, testing, pull requests | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | What changed | [CHANGELOG.md](CHANGELOG.md) |
+| The package documentation, the first page of `go doc` | [doc.go](doc.go) |
+| The pull request template | [.github/pull_request_template.md](.github/pull_request_template.md) |
+| The licence (MIT) | [LICENSE](LICENSE) |
 | Branches, commits and pull requests | [Git rules](https://github.com/locusipse/project-standards/blob/main/general/git.md) |
 
 Register every new top-level directory or document in this table.
@@ -54,7 +57,8 @@ Register every new top-level directory or document in this table.
 - **Compatibility is named.** A change to the exported API, to a help line or
   to an error line says so in the CHANGELOG.
 - **No automatic CI.** No workflow with a push, pull request or tag trigger
-  may be added. Run the verify commands below locally.
+  may be added. Run the verify commands in
+  [CONTRIBUTING.md](CONTRIBUTING.md#build-and-test) locally.
 
 ## Workflow
 
@@ -67,5 +71,5 @@ Every change starts with a proposal, whose number is the change ID
 branch description starts `p-<number>-` and the PR title starts
 `P-<number> `. Commit subjects end with ` (P-<number>)`.
 
-Before reporting work done, run `go vet ./...`, `gofmt -l .` (it must print
-nothing), `go test ./...` and `go test -race ./...`.
+Before reporting work done, run the commands in
+[CONTRIBUTING.md](CONTRIBUTING.md#build-and-test); they are kept there only.
