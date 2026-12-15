@@ -41,6 +41,7 @@ go get github.com/locusipse/etcli-go
 
 A tree with one command, one flag, one positional and a handler:
 
+<!-- from examples/readme/readme_test.go -->
 ```go
 type greetArgs struct {
 	Times int64  // --times, with its default
@@ -86,14 +87,17 @@ the flag is absent, a plain field holds its default or is required, a
 table of field types is in the documentation of `Handle`
 (`go doc github.com/locusipse/etcli-go Handle`).
 
+<!-- output of examples/readme/readme_test.go -->
 ```text
 $ tool greet -n 2 ana
 hello, ana
 hello, ana
 $ tool greet
 error: required positional missing: <name>
+exit 2
 $ tool gret ana
 error: unknown subcommand (got gret) [in: tool]; did you mean greet?
+exit 2
 ```
 
 The error lines go to standard error with exit code 2, a handler's error with
@@ -105,6 +109,9 @@ output calls `Parse` or `Dispatch` instead of `Run`.
 
 | Document | What it covers |
 |---|---|
+| [Quickstart](docs/quickstart.md) | Install, a program with two commands, its help and an error, and the test that checks its tree |
+| [Guides](docs/guides/README.md) | One task each: commands and groups, flags and arguments, handlers and typed arguments, errors and exit codes, help, organizing a CLI, testing a CLI |
+| [Examples](examples/) | The programs the quickstart and guides copy their code from; `go test ./...` runs them and checks their output |
 | [API reference](https://pkg.go.dev/github.com/locusipse/etcli-go) | Every exported name (`go doc github.com/locusipse/etcli-go`) |
 | [AGENTS.md](AGENTS.md) | Where each part of the code is, and the rules for changing it |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Building, the test suites and pull requests |
