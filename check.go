@@ -28,7 +28,7 @@ func (e *CheckError) Error() string { return strings.Join(e.Defects, "\n") }
 // its error.
 func Check(root Cmd) error {
 	c := &checker{}
-	c.node(&root, []string{root.Name}, nil, nil)
+	c.node(&root, []string{root.Name}, nil)
 	c.samePaths(&root)
 	if len(c.defects) == 0 {
 		return nil
@@ -47,7 +47,7 @@ func (c *checker) add(format string, args ...any) {
 
 // node checks one command, then its children. inherited holds the flags of
 // its ancestors, root first.
-func (c *checker) node(n *Cmd, path []string, inherited []Flag, parent *Cmd) {
+func (c *checker) node(n *Cmd, path []string, inherited []Flag) {
 	c.path = strings.Join(path, " ")
 
 	if !isToken(n.Name) {
@@ -163,7 +163,7 @@ func (c *checker) node(n *Cmd, path []string, inherited []Flag, parent *Cmd) {
 
 	for i := range n.Cmds {
 		child := &n.Cmds[i]
-		c.node(child, append(append([]string(nil), path...), child.Name), combined, n)
+		c.node(child, append(append([]string(nil), path...), child.Name), combined)
 	}
 }
 
