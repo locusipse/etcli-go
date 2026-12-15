@@ -31,13 +31,8 @@ panics with the same report if an unchecked tree is broken.
 
 ## Getting started
 
-etcli-go needs Go 1.22 or newer. The repository is private until its first
-release, so a program that uses it today takes it from a local clone with a
-`replace` directive.
-
-```sh
-go get github.com/locusipse/etcli-go
-```
+The requirements and how to install the library are in
+[docs/quickstart.md](docs/quickstart.md#install).
 
 A tree with one command, one flag, one positional and a handler:
 

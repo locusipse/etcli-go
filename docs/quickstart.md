@@ -1,7 +1,7 @@
 # Quickstart
 
 From nothing to a program with two commands, its help, one error line and
-the test that checks its tree, in a few minutes. Every Go snippet here is from
+the test that checks its tree. Every Go snippet here is from
 [examples/quickstart_test.go](../examples/quickstart_test.go), which `go test
 ./...` runs, and every transcript is output that test checks. A transcript
 prints `exit N` after a command that fails; the library returns the code and

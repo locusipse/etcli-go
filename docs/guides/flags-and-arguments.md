@@ -25,8 +25,8 @@ command that fails, and writes standard error where standard output is.
 |---|---|---|---|
 | `Bool` | no value, or `=true` or `=false` | `bool` | `--no-<name>` sets it to false |
 | `String` | any text | `string` | the zero value of `Kind` |
-| `Int` | a base-10 integer, which may be negative | `int64` | read with `strconv.ParseInt` |
-| `Float` | a decimal number | `float64` | read with `strconv.ParseFloat` |
+| `Int` | the text `strconv.ParseInt` accepts in base 10 with 64 bits: digits with an optional leading `-` or `+` | `int64` | |
+| `Float` | the text `strconv.ParseFloat` accepts with 64 bits, such as `1.5`, `1e3`, `inf` or `nan` | `float64` | |
 | `Duration` | `500ms`, `10m`, `1h`, or bare seconds | `time.Duration` | units `ns`, `us`, `ms`, `s`, `m`, `h` |
 | `Path` | any text | `string` | |
 | `Choice` | one of `Choices` | `string` | flags only, not positionals |
@@ -267,7 +267,7 @@ exit 2
 
 `Env` names an environment variable that `Run` uses when the flag is absent
 from the command line. `Run` reads it only when `Options.LookupEnv` is set;
-`Main` sets it to `os.LookupEnv`. Without it, the environment is never read.
+`Main` sets it to `os.LookupEnv` only when it is nil. Without it, the environment is never read.
 
 <!-- from examples/flags_test.go -->
 ```go
@@ -435,7 +435,8 @@ exit 2
 ## Durations
 
 A `Duration` value is one or more digits, optionally followed by a unit
-(`ns`, `us`, `ms`, `s`, `m` or `h`, in lower case), and read into a
+(`ns`, `us`, `ms`, `s`, `m` or `h`, in lower case), with spaces or tabs
+allowed around the unit, and read into a
 `time.Duration`. A number with no unit is seconds. Fractions, signs and
 compound values such as `1h30m` are invalid. Help writes a default in the
 largest unit that divides it evenly, such as `90s` or `10m`.

@@ -166,8 +166,9 @@ POSITIONAL ARGUMENTS:
 `Run` colours the help it writes when `Options.Color` says so. `Auto`, the
 zero value, colours when `Options.StdoutTTY` is true and the environment has
 no `NO_COLOR`; `Always` and `Never` force the decision. `Main` sets
-`StdoutTTY` from whether standard output is a terminal, and `NO_COLOR` is read
-through `LookupEnv`. Error lines are never coloured.
+`StdoutTTY` from whether standard output is a terminal only when `Stdout` is
+nil; a caller that passes its own `Stdout` keeps its own `StdoutTTY`.
+`NO_COLOR` is read through `LookupEnv`. Error lines are never coloured.
 
 <!-- from examples/help_test.go -->
 ```go
@@ -195,8 +196,9 @@ NO_COLOR set true : colour false
 argv is the program name and exactly one word, `--version` (or `version`,
 when the root has no command of that name) writes `Version` and returns the
 success code; `--about` (or `about`) writes `About`, or, when `About` is
-empty and there is a `Version`, `<root name> <version>`. A word is not
-handled when its option is empty, and then parses like any other.
+empty and there is a `Version`, `<root name> <version>`. `--version` is not
+handled when `Version` is empty, and `--about` is not handled when both
+`About` and `Version` are empty; the word then parses like any other.
 
 <!-- output of examples/help_test.go -->
 ```text
