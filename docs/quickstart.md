@@ -9,9 +9,7 @@ prints `exit N` after a command that fails; the library returns the code and
 
 ## Install
 
-etcli-go needs Go 1.22 or newer and nothing else. The repository is private
-until its first release, so a program that uses it today takes it from a
-local clone with a `replace` directive in its `go.mod`.
+etcli-go needs Go 1.22 or newer and nothing else.
 
 ```sh
 go get github.com/locusipse/etcli-go

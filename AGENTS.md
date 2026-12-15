@@ -4,8 +4,7 @@ The Go command-line library: a tree of commands, flags, positionals and flag
 groups written as Go values, parsed by reflection into a program's own
 structs, with generated help and error lines. It is the sibling of etcli-zig
 and etcli-cpp and agrees with etcli-zig's output byte for byte. Standard
-library only, no cgo. The repository is private today and meant to be
-public, under the MIT licence.
+library only, no cgo. The repository is public, under the MIT licence.
 
 Follow [project-standards](https://github.com/locusipse/project-standards)
 for Go. This guide adds only what is specific to this repository.
@@ -45,7 +44,7 @@ examples/<file>.go -->`). Change the example first, then the document;
 
 ## Rules
 
-- **Nothing private goes here.** The repository is meant to be public: no
+- **Nothing private goes here.** The repository is public: no
   links to or content from private locusipse repositories, product plans or
   internal names. The only other repositories this one names are etcli-zig,
   etcli-cpp and kdl-go.
