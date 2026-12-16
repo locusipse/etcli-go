@@ -59,8 +59,8 @@ func TestCheckAcceptsValidTree(t *testing.T) {
 }
 
 // TestCheckRules has one case per rule of etcli-zig's validate that Check
-// takes over (SPEC-VAL-1 to SPEC-VAL-35 and SPEC-VAL-37 to SPEC-VAL-43; 28
-// cannot arise, see below) and per rule Check adds.
+// takes over (an empty value name cannot arise, see below) and per rule Check
+// adds.
 func TestCheckRules(t *testing.T) {
 	cases := []struct {
 		rule   string
@@ -249,8 +249,8 @@ func anyContains(list []string, sub string) bool {
 	return false
 }
 
-// TestCheckVal28 records that SPEC-VAL-28 (an empty value_name) has no
-// counterpart: an empty ValueName is the absent value.
+// TestCheckVal28 records that etcli-zig's rule against an empty value_name
+// has no counterpart: an empty ValueName is the absent value.
 func TestCheckVal28(t *testing.T) {
 	root := checkBase()
 	root.Cmds[1].Flags = []etcli.Flag{{Long: "--a", ValueName: ""}}
@@ -314,7 +314,8 @@ func handlerCase[T any](t *testing.T, flags []etcli.Flag, positionals []etcli.Po
 	return defects(t, root)
 }
 
-// TestCheckHandlerStruct covers SPEC-VAL-2.
+// TestCheckHandlerStruct covers the mismatches between a handler's struct and
+// its command.
 func TestCheckHandlerStruct(t *testing.T) {
 	t.Run("matching struct", func(t *testing.T) {
 		type args struct {
@@ -451,7 +452,8 @@ func TestCheckHandlerStruct(t *testing.T) {
 	})
 }
 
-// TestRunPanicsWithCheckReport covers SPEC-VAL-4.
+// TestRunPanicsWithCheckReport checks that Run panics with Check's error when
+// the tree is not valid.
 func TestRunPanicsWithCheckReport(t *testing.T) {
 	root := checkBase()
 	root.Cmds[0].Run = etcli.Handler{}

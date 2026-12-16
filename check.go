@@ -19,10 +19,9 @@ func (e *CheckError) Error() string { return strings.Join(e.Defects, "\n") }
 
 // Check walks the tree and returns nil when it is valid, or a *CheckError
 // listing every defect, not only the first. It reports each defect etcli-zig's
-// cli.validate rejects when a program compiles (SPEC-VAL-1 to SPEC-VAL-35 and
-// SPEC-VAL-37 to SPEC-VAL-43 of its spec, read with the Go types), two leaves
-// with the same path after aliases are resolved, and, for each command with a
-// handler, every mismatch between the handler's struct and the command.
+// cli.validate rejects when a program compiles (read with the Go types), two
+// leaves with the same path after aliases are resolved, and, for each command
+// with a handler, every mismatch between the handler's struct and the command.
 //
 // A program calls it in one test of its own; Run calls it too and panics with
 // its error.

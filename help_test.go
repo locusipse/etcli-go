@@ -14,7 +14,7 @@ func helpOf(root etcli.Cmd, path []string, opts etcli.HelpOptions) string {
 	return b.String()
 }
 
-// TestHelpEnvironmentLine covers SPEC-HELP-1's one difference from etcli-zig:
+// TestHelpEnvironmentLine covers the help's one difference from etcli-zig:
 // the ENVIRONMENT line names Run, Parse and Dispatch.
 func TestHelpEnvironmentLine(t *testing.T) {
 	root := runTree(&runCalls{})

@@ -207,7 +207,7 @@ func TestFlagForms(t *testing.T) {
 	t.Run("counts", func(t *testing.T) {
 		for line, want := range map[string]int{
 			"": 0, "-d": 1, "-ddd": 3, "-d -d -d": 3, "--debug --debug": 2, "-d --debug -d": 3,
-			"--debug=false": 1, // SPEC-ISSUE-2
+			"--debug=false": 1, // a count flag counts any value, as in etcli-zig
 		} {
 			if got := parseV(t, line).Debug; got != want {
 				t.Errorf("%q: Debug = %d, want %d", line, got, want)
@@ -263,7 +263,7 @@ func TestPositionals(t *testing.T) {
 	t.Run("empty positional is skipped", func(t *testing.T) {
 		res, err := etcli.Parse(parseTree, []string{"tool", "task", "add", "", "a"})
 		if err != nil || *res.Args.(*vArgs).First != "a" {
-			t.Errorf("SPEC-ISSUE-1: got %+v, %v", res, err)
+			t.Errorf("got %+v, %v", res, err)
 		}
 	})
 }
@@ -355,7 +355,7 @@ func TestFlagGroups(t *testing.T) {
 	})
 	t.Run("groups of the root are not enforced", func(t *testing.T) {
 		if _, err := etcli.Parse(tree, fields("go")); err != nil {
-			t.Errorf("SPEC-ISSUE-3: %v", err)
+			t.Errorf("%v", err)
 		}
 	})
 	t.Run("members that appeared, or all when none did", func(t *testing.T) {
@@ -476,7 +476,7 @@ func TestUnknownFlagsAndExtras(t *testing.T) {
 		t.Errorf("unknown flag and its value: %v", err)
 	}
 	if pe := perr(t, struct{ etcli.Cmd }{etcli.Cmd{Name: "tool", Cmds: []etcli.Cmd{{Name: "loose", AllowUnknownFlags: true, Positionals: []etcli.Positional{{Name: "w"}}}}}}.Cmd, fields("loose --zzz word")); pe.Kind != etcli.MissingRequiredPositional {
-		t.Errorf("SPEC-PARSE-15: %v", pe)
+		t.Errorf("unknown flag swallows the next word: %v", pe)
 	}
 	if _, err := etcli.Parse(tree, fields("extra a b c")); err != nil {
 		t.Error(err)
@@ -579,8 +579,8 @@ func TestParseDoesNotChangeArgv(t *testing.T) {
 	}
 }
 
-// TestNoLimits records SPEC-PARSE-2: nothing caps tokens, list items, rest
-// tokens or suggestion length.
+// TestNoLimits records that, unlike etcli-zig, nothing caps tokens, list
+// items, rest tokens or suggestion length.
 func TestNoLimits(t *testing.T) {
 	argv := fields("task add")
 	for i := 0; i < 2000; i++ {
@@ -601,7 +601,7 @@ func TestNoLimits(t *testing.T) {
 }
 
 // TestConcurrentParse runs parses of one tree from many goroutines; it is
-// meant for go test -race (SPEC-MEM-1).
+// meant for go test -race, since Parse keeps no state between calls.
 func TestConcurrentParse(t *testing.T) {
 	done := make(chan error)
 	const workers = 16

@@ -240,7 +240,9 @@ func TestRunBuiltins(t *testing.T) {
 	})
 }
 
-// TestRunEnvironment covers SPEC-ENV-2 to SPEC-ENV-4, SPEC-ENV-8 and SPEC-ENV-9.
+// TestRunEnvironment covers the environment fallback: which flags are filled,
+// when a flag counts as present, how values are parsed, group partners and
+// bare groups.
 func TestRunEnvironment(t *testing.T) {
 	env := func(kv ...string) etcli.Options {
 		m := map[string]string{}
@@ -320,7 +322,7 @@ func TestRunEnvironment(t *testing.T) {
 			t.Errorf("without the environment: %+v", r)
 		}
 	})
-	t.Run("a group partner in argv wins over the environment (SPEC-ENV-8)", func(t *testing.T) {
+	t.Run("a group partner in argv wins over the environment", func(t *testing.T) {
 		c := &runCalls{}
 		r := doRun(runTree(c), env("TOOL_LEDGER", "L"), "go", "--dir", "D")
 		if r.code != 0 || c.args.Ledger != nil || *c.args.Dir != "D" {
@@ -336,7 +338,7 @@ func TestRunEnvironment(t *testing.T) {
 			t.Errorf("both from the environment: %+v", r)
 		}
 	})
-	t.Run("a bare group shows its help (SPEC-ENV-9)", func(t *testing.T) {
+	t.Run("a bare group shows its help", func(t *testing.T) {
 		r := doRun(runTree(&runCalls{}), env("TOOL_ZONE", "z", "TOOL_PROFILE", "p"), "grp")
 		if r.code != 0 || !strings.HasPrefix(r.stdout, "grp\n") {
 			t.Errorf("%+v", r)
@@ -518,7 +520,7 @@ func TestMain(m *testing.M) {
 	os.Exit(m.Run())
 }
 
-// TestMainExits runs this test binary as a program that calls Main (SPEC-RUN-4).
+// TestMainExits runs this test binary as a program that calls Main.
 func TestMainExits(t *testing.T) {
 	run := func(env []string, args ...string) (string, string, int) {
 		cmd := exec.Command(os.Args[0], args...)

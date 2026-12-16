@@ -180,7 +180,7 @@ type binding struct {
 
 // bind matches a handler's struct to the targets of its command. A tagged
 // field is bound by its tag alone and an untagged field by its name. The
-// defects are the mismatches Check reports (SPEC-VAL-2).
+// defects are the mismatches Check reports.
 func bind(args reflect.Type, ts []target) binding {
 	b := binding{targets: ts, bound: make([]int, len(ts))}
 	for i := range b.bound {

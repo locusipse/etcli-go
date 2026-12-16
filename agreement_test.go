@@ -168,8 +168,8 @@ func outcome(root etcli.Cmd, argv []string) string {
 }
 
 // TestErrorAgreement compares the error line or outcome Parse gives for each
-// argv with the one etcli-zig gives for the same tree: the three examples of
-// SPEC-ERR-2 and a case of every error kind etcli-go produces.
+// argv with the one etcli-zig gives for the same tree: three examples of its
+// error line format and a case of every error kind etcli-go produces.
 func TestErrorAgreement(t *testing.T) {
 	want := readLines(t, "errors.txt")
 	for _, tc := range errorCases {

@@ -125,7 +125,7 @@ type ParseError struct {
 	// CmdPath says where the error happened. For FlagGroupViolation it is the
 	// full command path with the root name (tool optional); for
 	// UnknownSubcommand and MissingSubcommand it is only the name of the
-	// command whose children were searched (etcli-zig SPEC-ISSUE-5).
+	// command whose children were searched, as in etcli-zig.
 	CmdPath string
 	// Group is the name of the flag group that failed.
 	Group string

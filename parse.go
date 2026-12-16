@@ -25,7 +25,7 @@ type parsed struct {
 }
 
 // Parse reads argv against the tree. argv[0] is the program name and is
-// ignored. It follows etcli-zig's parsing rules, which the spec adopts: it
+// ignored. It follows etcli-zig's parsing rules: it
 // resolves the command path, then reads the rest of the tokens against the
 // matched leaf's flags and positionals. On failure the error is a
 // *ParseError. Parse writes nothing, reads no environment and keeps no state
