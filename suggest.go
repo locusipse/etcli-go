@@ -23,7 +23,7 @@ func editDistance(a, b string) int {
 }
 
 // maxSuggestionDistance is the largest edit distance that still suggests a
-// candidate (SPEC-PARSE-3).
+// candidate, as in etcli-zig.
 const maxSuggestionDistance = 2
 
 // suggester picks the candidate nearest to a token: at most

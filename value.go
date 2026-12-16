@@ -10,12 +10,12 @@ import (
 
 var errInvalidValue = errors.New("invalid value")
 
-// parseDuration reads etcli-zig's duration syntax (its SPEC-DUR-1 to
-// SPEC-DUR-3): one or more ASCII digits, optional spaces or tabs, an
-// optional unit ns, us, ms, s, m or h, and optional spaces or tabs. A number
-// with no unit is seconds. Units are case-sensitive. Fractions, signs,
-// compound values such as 1h30m and a value that does not fit a
-// time.Duration are invalid.
+// parseDuration reads etcli-zig's duration syntax ("The duration helper" in
+// https://github.com/locusipse/etcli-zig/blob/main/docs/guides/flags-and-arguments.md):
+// one or more ASCII digits, optional spaces or tabs, an optional unit ns, us,
+// ms, s, m or h, and optional spaces or tabs. A number with no unit is
+// seconds. Units are case-sensitive. Fractions, signs, compound values such
+// as 1h30m and a value that does not fit a time.Duration are invalid.
 func parseDuration(text string) (time.Duration, error) {
 	end := 0
 	for end < len(text) && text[end] >= '0' && text[end] <= '9' {
@@ -51,7 +51,7 @@ var durationUnits = map[string]uint64{
 }
 
 // formatDuration writes d in the largest unit that divides it evenly, as
-// etcli-zig's SPEC-DUR-4 does: 10m, 1500ms, 0s. A negative duration is not a
+// etcli-zig does: 10m, 1500ms, 0s. A negative duration is not a
 // valid default; it is written in nanoseconds.
 func formatDuration(d time.Duration) string {
 	if d == 0 {

@@ -10,7 +10,7 @@ import (
 	"github.com/locusipse/etcli-go"
 )
 
-// allArgs has a field of every type SPEC-ARGS-3 lists.
+// allArgs has a field of every type Parse can fill.
 type allArgs struct {
 	// The root's flags, inherited.
 	Verbose *bool // flag without default or required: *bool
@@ -248,7 +248,8 @@ func TestArgsAbsentWithoutHandler(t *testing.T) {
 
 type ctxKey struct{}
 
-// TestDispatchPassesContextAndArgs covers SPEC-ARGS-5 and SPEC-API-2.
+// TestDispatchPassesContextAndArgs checks that the handler gets Dispatch's
+// context and a non-nil args, and that Dispatch returns the handler's error.
 func TestDispatchPassesContextAndArgs(t *testing.T) {
 	var got *allArgs
 	var gotCtx context.Context
