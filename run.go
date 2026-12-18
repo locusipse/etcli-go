@@ -58,9 +58,17 @@ type Options struct {
 	// About is the text of the about built-in. Empty means that, with a
 	// Version, it prints "<root name> <version>".
 	About string
-	// Completion enables the completion built-in: "<program> completion
-	// <bash|zsh|fish>" writes the script to Stdout, unless the root has a
-	// command called completion. Off by default.
+	// Completion enables the completion built-in: Run adds a command
+	// "completion <bash|zsh|fish>" to the root, which writes the script to
+	// Stdout. Being a command of the tree, it shows in help, is completed by
+	// its own script, and reports a missing or unknown shell as a parse
+	// error. A root that already has a command or alias called completion
+	// keeps it and nothing is added. The word is read as a command only
+	// where the parser looks for one, so a positional that spells completion
+	// further down the line is a positional. Off by default. This is a
+	// deliberate difference from etcli-zig, whose program writes its own
+	// completion command: Go has no comptime to generate the script with.
+	// See WriteCompletion for the other differences.
 	Completion bool
 	// ExitCodes overrides the exit codes.
 	ExitCodes ExitCodes
@@ -116,18 +124,8 @@ func Run(ctx context.Context, root Cmd, opts Options) int {
 		stderr = io.Discard
 	}
 
-	if opts.Completion && len(opts.Args) >= 2 && opts.Args[1] == "completion" && !hasCommand(&root, "completion") {
-		if len(opts.Args) != 3 {
-			fmt.Fprint(stderr, "error: completion takes one shell: bash, zsh or fish\n")
-			return opts.ExitCodes.parseError()
-		}
-		shell, ok := ParseShell(opts.Args[2])
-		if !ok {
-			fmt.Fprintf(stderr, "error: unknown shell (got %s); use bash, zsh or fish\n", opts.Args[2])
-			return opts.ExitCodes.parseError()
-		}
-		_ = WriteCompletion(stdout, root, shell)
-		return opts.ExitCodes.Success
+	if opts.Completion && !hasCommand(&root, "completion") {
+		root = withCompletion(root, stdout)
 	}
 
 	if len(opts.Args) == 2 {

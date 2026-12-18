@@ -91,9 +91,24 @@ func TestCompletionContent(t *testing.T) {
 					t.Errorf("hidden %q is offered", absent)
 				}
 			}
-			for _, present := range []string{"remote", "remove", "target-name", "json", "legacy", "old", "help"} {
-				if !strings.Contains(s, present) {
+			// Whole words only: "old" must not be found inside "--old" or
+			// "hold". fish writes a long flag without its dashes.
+			dashes := "--"
+			if tc.shell == etcli.Fish {
+				dashes = ""
+			}
+			tokens := map[string]bool{}
+			for _, tok := range strings.FieldsFunc(s, func(r rune) bool { return strings.ContainsRune(" \t\n'\"|();/:", r) }) {
+				tokens[tok] = true
+			}
+			for _, present := range []string{"remote", "remove", dashes + "target-name", "json", "legacy", dashes + "old", dashes + "help"} {
+				if !tokens[present] {
 					t.Errorf("%q is missing", present)
+				}
+			}
+			for _, absent := range []string{"old", "target-name"} {
+				if tc.shell != etcli.Fish && tokens[absent] {
+					t.Errorf("%q is offered without its dashes", absent)
 				}
 			}
 			if s != scriptOf(t, completionTree, tc.shell) {

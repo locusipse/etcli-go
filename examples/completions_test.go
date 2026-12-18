@@ -46,5 +46,5 @@ func Example_completions() {
 	})
 	// Output:
 	// complete -F _mirror 'mirror'
-	// error: unknown shell (got powershell); use bash, zsh or fish
+	// error: invalid value (expected bash, zsh or fish): <shell> (got powershell)
 }
