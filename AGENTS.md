@@ -20,6 +20,7 @@ for Go. This guide adds only what is specific to this repository.
 | Typed handlers and filling a struct by reflection | [args.go](args.go) |
 | Values: etcli-zig's duration syntax, numbers | [value.go](value.go) |
 | Help text and its layout | [help.go](help.go) |
+| Shell completion scripts, the `completion` built-in, and their pinned output | [completion.go](completion.go), [completion_test.go](completion_test.go), [testdata/completion/](testdata/completion/), [docs/guides/completions.md](docs/guides/completions.md) |
 | Parse errors and the `error:` line | [errors.go](errors.go) |
 | The environment fallback (`WithEnv`) | [env.go](env.go) |
 | `Run`, `Dispatch`, `Main`, exit codes, colour | [run.go](run.go) |

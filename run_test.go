@@ -556,3 +556,45 @@ func TestMainExits(t *testing.T) {
 		t.Errorf("a pipe is not a terminal: %q", out)
 	}
 }
+
+func TestRunCompletionBuiltIn(t *testing.T) {
+	on := etcli.Options{Completion: true}
+	for _, shell := range []string{"bash", "zsh", "fish"} {
+		r := doRun(runTree(&runCalls{}), on, "completion", shell)
+		if r.code != 0 || r.stderr != "" || !strings.Contains(r.stdout, "tool") {
+			t.Errorf("%s: %+v", shell, r)
+		}
+	}
+	for _, args := range [][]string{{"completion"}, {"completion", "powershell"}, {"completion", "bash", "extra"}} {
+		r := doRun(runTree(&runCalls{}), on, args...)
+		if r.code != 2 || r.stdout != "" || !strings.HasPrefix(r.stderr, "error: ") {
+			t.Errorf("%v: %+v", args, r)
+		}
+	}
+	custom := etcli.Options{Completion: true, ExitCodes: etcli.ExitCodes{ParseError: 64, Success: 3}}
+	if r := doRun(runTree(&runCalls{}), custom, "completion", "nope"); r.code != 64 {
+		t.Errorf("parse error code %d", r.code)
+	}
+	if r := doRun(runTree(&runCalls{}), custom, "completion", "bash"); r.code != 3 {
+		t.Errorf("success code %d", r.code)
+	}
+}
+
+func TestRunCompletionIsOptIn(t *testing.T) {
+	if r := doRun(runTree(&runCalls{}), etcli.Options{}, "completion", "bash"); r.code != 2 || r.stdout != "" {
+		t.Errorf("%+v", r)
+	}
+}
+
+func TestRunCompletionUserCommandWins(t *testing.T) {
+	c := &runCalls{}
+	root := runTree(c)
+	root.Cmds = append(root.Cmds, etcli.Cmd{Name: "completion", Run: etcli.Handle(func(context.Context, *runArgs) error {
+		c.calls++
+		return nil
+	})})
+	r := doRun(root, etcli.Options{Completion: true}, "completion")
+	if r.code != 0 || c.calls != 1 || r.stdout != "" {
+		t.Errorf("%+v, %d calls", r, c.calls)
+	}
+}

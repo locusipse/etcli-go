@@ -16,11 +16,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   suggestions; etcli-zig's duration syntax.
 - Tests that compare help, error lines and the environment fallback with
   etcli-zig's output, in `testdata/etcli-zig/`.
-- A quickstart (`docs/quickstart.md`), seven guides (`docs/guides/`) and the
+- A quickstart (`docs/quickstart.md`), eight guides (`docs/guides/`) and the
   examples they copy from (`examples/`), as Go tests whose output is checked.
   A test fails when a Go block or a transcript in the README or `docs/`
   differs from its example.
+- Shell completions for bash, zsh and fish: `WriteCompletion`, `Shell` (with
+  `Bash`, `Zsh`, `Fish`, `String` and `ParseShell`) and the opt-in
+  `Options.Completion`, which makes `Run` answer `completion <shell>`. The
+  scripts are etcli-go's own, from the tree alone, and are not etcli-zig's;
+  they are pinned in `testdata/completion/`, and a test runs them in the
+  installed shells. etcli-zig's dynamic completion (`cli.Completion.dynamic`,
+  which asks the program for a flag's values) is not supported: the scripts
+  offer only the values declared in the tree. New exported API, no break.
 
 ### Not yet
 
-- Shell completions, man pages and the command schema.
+- Man pages and the command schema.

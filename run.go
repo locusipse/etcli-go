@@ -58,6 +58,10 @@ type Options struct {
 	// About is the text of the about built-in. Empty means that, with a
 	// Version, it prints "<root name> <version>".
 	About string
+	// Completion enables the completion built-in: "<program> completion
+	// <bash|zsh|fish>" writes the script to Stdout, unless the root has a
+	// command called completion. Off by default.
+	Completion bool
 	// ExitCodes overrides the exit codes.
 	ExitCodes ExitCodes
 	// OnHandlerError is called when a handler fails. It returns an exit code
@@ -110,6 +114,20 @@ func Run(ctx context.Context, root Cmd, opts Options) int {
 	}
 	if stderr == nil {
 		stderr = io.Discard
+	}
+
+	if opts.Completion && len(opts.Args) >= 2 && opts.Args[1] == "completion" && !hasCommand(&root, "completion") {
+		if len(opts.Args) != 3 {
+			fmt.Fprint(stderr, "error: completion takes one shell: bash, zsh or fish\n")
+			return opts.ExitCodes.parseError()
+		}
+		shell, ok := ParseShell(opts.Args[2])
+		if !ok {
+			fmt.Fprintf(stderr, "error: unknown shell (got %s); use bash, zsh or fish\n", opts.Args[2])
+			return opts.ExitCodes.parseError()
+		}
+		_ = WriteCompletion(stdout, root, shell)
+		return opts.ExitCodes.Success
 	}
 
 	if len(opts.Args) == 2 {
