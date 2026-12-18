@@ -315,3 +315,40 @@ func envLookup(name string) (string, bool) {
 	v, ok := table[name]
 	return v, ok
 }
+
+// completionTree exercises every feature the completion scripts show: nested
+// commands, aliases, short flags, Choice, Bool, Count and Path flags, a
+// repeatable flag, inherited flags, and hidden and deprecated entries.
+var completionTree = etcli.Cmd{
+	Name: "tool",
+	Flags: []etcli.Flag{
+		{Long: "--verbose", Short: 'v', Kind: etcli.Bool, Desc: "Say more"},
+		{Long: "--debug", Short: 'd', Kind: etcli.Bool, Count: true},
+		{Long: "--profile"},
+		{Long: "--secret-global", Kind: etcli.Bool, Hidden: true},
+	},
+	Cmds: []etcli.Cmd{
+		{
+			Name: "run", Aliases: []string{"r"}, Desc: "Run a thing: now",
+			Positionals: []etcli.Positional{{Name: "file", Kind: etcli.Path, Optional: true}},
+			Flags: []etcli.Flag{
+				{Long: "--name", Aliases: []string{"--target-name"}},
+				{Long: "--format", Short: 'f', Kind: etcli.Choice, Choices: []string{"json", "text", "yaml"}, Desc: "Output format"},
+				{Long: "--config", Kind: etcli.Path},
+				{Long: "--tag", List: true},
+				{Long: "--old", Deprecated: &etcli.Deprecation{Replacement: "--name"}},
+				{Long: "--hidden-flag", Hidden: true},
+			},
+		},
+		{
+			Name: "remote", Desc: "Manage remotes",
+			Cmds: []etcli.Cmd{
+				{Name: "add", Flags: []etcli.Flag{{Long: "--url"}}},
+				{Name: "rm", Aliases: []string{"remove"}},
+			},
+		},
+		{Name: "cp", Positionals: []etcli.Positional{{Name: "src", Kind: etcli.Path}, {Name: "dst"}}},
+		{Name: "legacy", Deprecated: &etcli.Deprecation{Replacement: "run"}},
+		{Name: "internal-only", Hidden: true, Flags: []etcli.Flag{{Long: "--inner"}}},
+	},
+}

@@ -58,6 +58,18 @@ type Options struct {
 	// About is the text of the about built-in. Empty means that, with a
 	// Version, it prints "<root name> <version>".
 	About string
+	// Completion enables the completion built-in: Run adds a command
+	// "completion <bash|zsh|fish>" to the root, which writes the script to
+	// Stdout. Being a command of the tree, it shows in help, is completed by
+	// its own script, and reports a missing or unknown shell as a parse
+	// error. A root that already has a command or alias called completion
+	// keeps it and nothing is added. The word is read as a command only
+	// where the parser looks for one, so a positional that spells completion
+	// further down the line is a positional. Off by default. This is a
+	// deliberate difference from etcli-zig, whose program writes its own
+	// completion command: Go has no comptime to generate the script with.
+	// See WriteCompletion for the other differences.
+	Completion bool
 	// ExitCodes overrides the exit codes.
 	ExitCodes ExitCodes
 	// OnHandlerError is called when a handler fails. It returns an exit code
@@ -110,6 +122,10 @@ func Run(ctx context.Context, root Cmd, opts Options) int {
 	}
 	if stderr == nil {
 		stderr = io.Discard
+	}
+
+	if opts.Completion && !hasCommand(&root, "completion") {
+		root = withCompletion(root, stdout)
 	}
 
 	if len(opts.Args) == 2 {

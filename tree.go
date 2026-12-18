@@ -192,6 +192,10 @@ type Positional struct {
 	// Validator receives the raw token before the kind conversion. It returns
 	// "" to accept and a message to reject.
 	Validator func(string) string
+
+	// values are the words a completion script offers for the positional.
+	// Only the completion built-in sets it: the tree has no completion hints.
+	values []string
 }
 
 // FlagGroup states a rule about several flags of one command.

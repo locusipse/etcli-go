@@ -29,7 +29,9 @@
 // (the runner: built-in --version and --about, the environment fallback,
 // deprecation warnings, colour and exit codes) and Main (Run on the process).
 // WriteHelp, FormatError and WithEnv serve a program that calls Parse itself.
+// WriteCompletion writes a bash, zsh or fish completion script, and
+// Options.Completion adds a completion built-in to Run.
 //
-// Shell completion, man pages and the command schema are not in this
-// package yet. The package imports only the Go standard library.
+// Man pages and the command schema are not in this package yet. The package
+// imports only the Go standard library.
 package etcli
