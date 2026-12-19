@@ -9,7 +9,10 @@ import (
 )
 
 // The trees below mirror, by hand, the trees of the generator in
-// testdata/etcli-zig/generator/main.zig.
+// testdata/etcli-zig/generator/main.zig. One difference: snapshotTree carries
+// a Doc, which comes from etcli-zig's integration_tests/snapshot_tree.zig and
+// which the generator's copy of that tree lacks, so the generator writes no
+// schema for it (TestSnapshotSchema compares it with the copied snapshot).
 
 // snapshotTree is etcli-zig's snapshot tree (its integration_tests/snapshot_tree.zig).
 var snapshotTree = etcli.Cmd{
@@ -35,7 +38,7 @@ var snapshotTree = etcli.Cmd{
 				{Long: "--interval", Kind: etcli.Duration, Default: 600 * time.Second, Desc: "Poll interval"},
 				{Long: "--config", Kind: etcli.Path, Desc: "Config file path"},
 				{Long: "--tag", Kind: etcli.String, List: true, Desc: "Repeatable tag"},
-				{Long: "--host", Kind: etcli.String, Desc: "Target host (dynamic)"},
+				{Long: "--host", Kind: etcli.String, Completion: etcli.Completion{Kind: etcli.CompleteDynamic}, Desc: "Target host (dynamic)"},
 			},
 			FlagGroups: []etcli.FlagGroup{
 				{Name: "run-input", Mode: etcli.RequiredOne, Flags: []string{"--name", "--host"}, Desc: "Choose at least one target input."},
@@ -43,6 +46,13 @@ var snapshotTree = etcli.Cmd{
 			Positionals: []etcli.Positional{
 				{Name: "target", Desc: "Target id", Kind: etcli.String},
 				{Name: "label", Desc: "Optional label", Kind: etcli.String, Optional: true, Default: "none"},
+			},
+			Doc: etcli.Doc{
+				Examples:     []etcli.DocExample{{Title: "Run", Command: "tool run --name demo alpha", Desc: "Runs alpha."}},
+				ExitStatuses: []etcli.ExitStatus{{Code: 0, Desc: "Success."}},
+				SeeAlso:      []string{"tool(1)"},
+				Homepage:     "https://example.test/tool",
+				License:      "MIT",
 			},
 		},
 	},
@@ -82,75 +92,99 @@ var inheritedTree = etcli.Cmd{
 }
 
 // featureTree has the help features the snapshots do not reach.
-var featureTree = etcli.Cmd{
-	Name:     "feat",
-	Desc:     "Feature tree",
-	LongDesc: "  Long lead-in of the root.\n  Second line, indented.",
-	Flags: []etcli.Flag{
-		{Long: "--global", Short: 'g', Kind: etcli.Bool, Default: true, Desc: "Global flag"},
-		{Long: "--level", Short: 'l', Kind: etcli.Bool, Count: true, Desc: "Level"},
-		{Long: "--hidden-root", Kind: etcli.Bool, Hidden: true, Desc: "Hidden root flag"},
-		{Long: "--old-root", Kind: etcli.String, Deprecated: &etcli.Deprecation{Message: "use the new one", Replacement: "--global"}, Desc: "Old root flag"},
-	},
-	Cmds: []etcli.Cmd{
-		{
-			Name:     "alpha",
-			Aliases:  []string{"a", "al"},
-			Desc:     "Alpha command",
-			LongDesc: "Long alpha description.\n  Indented line.",
-			Flags: []etcli.Flag{
-				{Long: "--out", Short: 'o', Aliases: []string{"--output", "--dest"}, Kind: etcli.String, Desc: "Output file"},
-				{Long: "--size", Kind: etcli.Int, Default: int64(-3), Desc: "Size"},
-				{Long: "--ratio", Kind: etcli.Float, Default: 2.0, Desc: "Ratio"},
-				{Long: "--limit", Kind: etcli.Float, Default: 0.125},
-				{Long: "--timeout", Kind: etcli.Duration, Default: 90 * time.Second, Desc: "Timeout"},
-				{Long: "--delay", Kind: etcli.Duration, Default: 1500 * time.Millisecond, Desc: "Delay"},
-				{Long: "--zero", Kind: etcli.Duration, Default: time.Duration(0)},
-				{Long: "--hour", Kind: etcli.Duration, Default: 2 * time.Hour},
-				{Long: "--tiny", Kind: etcli.Duration, Default: 1234 * time.Nanosecond},
-				{Long: "--mode", Kind: etcli.Choice, Choices: []string{"a", "b", "c"}, Default: "b", Desc: "Mode"},
-				{Long: "--path", Kind: etcli.Path, Default: "/tmp/x", Desc: "Path"},
-				{Long: "--label", Kind: etcli.String, Default: "hi", Desc: "Label"},
-				{Long: "--names", Kind: etcli.String, List: true, Desc: "Names"},
-				{Long: "--on", Kind: etcli.Bool, Default: true, Desc: "On"},
-				{Long: "--need", Kind: etcli.String, Required: true, Desc: "Needed"},
-				{Long: "--maybe", Kind: etcli.Int},
-				{Long: "--secret", Kind: etcli.String, Hidden: true, Desc: "Secret flag"},
-				{Long: "--legacy", Kind: etcli.String, Deprecated: &etcli.Deprecation{Message: "old", Replacement: "--out"}, Desc: "Legacy flag"},
-				{Long: "--gone", Kind: etcli.Bool, Deprecated: &etcli.Deprecation{Message: "removed soon"}},
-				{Long: "--moved", Kind: etcli.Bool, Deprecated: &etcli.Deprecation{Replacement: "--on"}},
-				{Long: "--a-very-long-flag-name-here", Short: 'x', Aliases: []string{"--also-long-alias"}, Kind: etcli.String, Desc: "Long label"},
-			},
-			FlagGroups: []etcli.FlagGroup{
-				{Name: "g1", Mode: etcli.MutuallyExclusive, Flags: []string{"--out", "--label"}, Desc: "Pick one."},
-				{Name: "g2", Mode: etcli.RequiredExactlyOne, Flags: []string{"--need", "--maybe"}},
-				{Name: "g3", Mode: etcli.RequiredOne, Flags: []string{"--secret"}, Desc: "Hidden group."},
-				{Name: "a-very-long-group-name", Mode: etcli.RequiredOne, Flags: []string{"--mode", "--path"}, Desc: "Long group."},
-			},
-			Positionals: []etcli.Positional{
-				{Name: "src", Kind: etcli.Path, Desc: "Source"},
-				{Name: "dst", Optional: true, Default: "out", Desc: "Destination"},
-				{Name: "n", Kind: etcli.Int, Optional: true, Default: int64(7)},
-				{Name: "t", Kind: etcli.Duration, Optional: true, Default: 2 * time.Hour, Desc: "Time"},
-				{Name: "flag", Kind: etcli.Bool, Optional: true},
-				{Name: "a-long-positional-name", Kind: etcli.Float, Optional: true, Desc: "Long"},
-			},
-			Rest: "rest",
+var featureTree = newFeatureTree()
+
+// newFeatureTree builds featureTree afresh, for a test that compares a tree
+// with an untouched one. The tree holds no function, so reflect.DeepEqual
+// can compare two of them.
+func newFeatureTree() etcli.Cmd {
+	return etcli.Cmd{
+		Name:     "feat",
+		Desc:     "Feature tree",
+		LongDesc: "  Long lead-in of the root.\n  Second line, indented.",
+		Flags: []etcli.Flag{
+			{Long: "--global", Short: 'g', Kind: etcli.Bool, Default: true, Desc: "Global flag"},
+			{Long: "--level", Short: 'l', Kind: etcli.Bool, Count: true, Desc: "Level"},
+			{Long: "--hidden-root", Kind: etcli.Bool, Hidden: true, Desc: "Hidden root flag"},
+			{Long: "--old-root", Kind: etcli.String, Deprecated: &etcli.Deprecation{Message: "use the new one", Replacement: "--global"}, Desc: "Old root flag"},
 		},
-		{Name: "beta", Hidden: true, Desc: "Hidden command"},
-		{Name: "gamma", Deprecated: &etcli.Deprecation{Message: "legacy", Replacement: "alpha"}, Desc: "Deprecated command"},
-		{
-			Name:  "delta",
-			Desc:  "Group command",
-			Flags: []etcli.Flag{{Long: "--dflag", Kind: etcli.String, Desc: "Group flag"}},
-			Cmds: []etcli.Cmd{
-				{Name: "dx", Desc: "Leaf x", Flags: []etcli.Flag{{Long: "--xflag", Kind: etcli.Int, Desc: "X flag"}}, Positionals: []etcli.Positional{{Name: "item"}}},
-				{Name: "dy", Deprecated: &etcli.Deprecation{Message: "gone"}, Desc: "Deprecated leaf"},
-				{Name: "dz", Hidden: true, Desc: "Hidden leaf", Aliases: []string{"zz"}},
+		Cmds: []etcli.Cmd{
+			{
+				Name:     "alpha",
+				Aliases:  []string{"a", "al"},
+				Desc:     "Alpha command",
+				LongDesc: "Long alpha description.\n  Indented line.",
+				Flags: []etcli.Flag{
+					{Long: "--out", Short: 'o', Aliases: []string{"--output", "--dest"}, Kind: etcli.String, Desc: "Output file", Completion: etcli.Completion{Kind: etcli.CompleteFiles}},
+					{Long: "--size", Kind: etcli.Int, Default: int64(-3), Desc: "Size"},
+					{Long: "--ratio", Kind: etcli.Float, Default: 2.0, Desc: "Ratio"},
+					{Long: "--limit", Kind: etcli.Float, Default: 0.125},
+					{Long: "--timeout", Kind: etcli.Duration, Default: 90 * time.Second, Desc: "Timeout"},
+					{Long: "--delay", Kind: etcli.Duration, Default: 1500 * time.Millisecond, Desc: "Delay"},
+					{Long: "--zero", Kind: etcli.Duration, Default: time.Duration(0)},
+					{Long: "--hour", Kind: etcli.Duration, Default: 2 * time.Hour},
+					{Long: "--tiny", Kind: etcli.Duration, Default: 1234 * time.Nanosecond},
+					{Long: "--mode", Kind: etcli.Choice, Choices: []string{"a", "b", "c"}, Default: "b", Desc: "Mode"},
+					{Long: "--path", Kind: etcli.Path, Default: "/tmp/x", Desc: "Path"},
+					{Long: "--label", Kind: etcli.String, Default: "hi", Desc: "Label", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{"hi", "yo", "a-b_c.d/e@f%g+h,i=j"}}},
+					{Long: "--names", Kind: etcli.String, List: true, Desc: "Names", Completion: etcli.Completion{Kind: etcli.CompleteDirectories}},
+					{Long: "--on", Kind: etcli.Bool, Default: true, Desc: "On"},
+					{Long: "--need", Kind: etcli.String, Required: true, Desc: "Needed"},
+					{Long: "--maybe", Kind: etcli.Int},
+					{Long: "--secret", Kind: etcli.String, Hidden: true, Desc: "Secret flag"},
+					{Long: "--legacy", Kind: etcli.String, Deprecated: &etcli.Deprecation{Message: "old", Replacement: "--out"}, Desc: "Legacy flag"},
+					{Long: "--gone", Kind: etcli.Bool, Deprecated: &etcli.Deprecation{Message: "removed soon"}},
+					{Long: "--moved", Kind: etcli.Bool, Deprecated: &etcli.Deprecation{Replacement: "--on"}},
+					{Long: "--a-very-long-flag-name-here", Short: 'x', Aliases: []string{"--also-long-alias"}, Kind: etcli.String, Desc: "Long label"},
+				},
+				FlagGroups: []etcli.FlagGroup{
+					{Name: "g1", Mode: etcli.MutuallyExclusive, Flags: []string{"--out", "--label"}, Desc: "Pick one."},
+					{Name: "g2", Mode: etcli.RequiredExactlyOne, Flags: []string{"--need", "--maybe"}},
+					{Name: "g3", Mode: etcli.RequiredOne, Flags: []string{"--secret"}, Desc: "Hidden group."},
+					{Name: "a-very-long-group-name", Mode: etcli.RequiredOne, Flags: []string{"--mode", "--path"}, Desc: "Long group."},
+				},
+				Positionals: []etcli.Positional{
+					{Name: "src", Kind: etcli.Path, Desc: "Source", Completion: etcli.Completion{Kind: etcli.CompleteFiles}},
+					{Name: "dst", Optional: true, Default: "out", Desc: "Destination", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{"out", "err"}}},
+					{Name: "n", Kind: etcli.Int, Optional: true, Default: int64(7), Completion: etcli.Completion{Kind: etcli.CompleteDirectories}},
+					{Name: "t", Kind: etcli.Duration, Optional: true, Default: 2 * time.Hour, Desc: "Time"},
+					{Name: "flag", Kind: etcli.Bool, Optional: true},
+					{Name: "a-long-positional-name", Kind: etcli.Float, Optional: true, Desc: "Long"},
+				},
+				Rest: "rest",
+				Doc: etcli.Doc{
+					Examples: []etcli.DocExample{
+						{Command: "feat alpha in"},
+						{Title: "Titled", Command: "feat alpha --out x in", Desc: "Writes to x."},
+					},
+					ExitStatuses: []etcli.ExitStatus{{Code: 0, Desc: "Success."}, {Code: 3, Desc: "Partial failure."}},
+					SeeAlso:      []string{"feat(1)", "other(7)"},
+					Notes:        []string{"First note.", "Second \"quoted\" note."},
+					Files:        []string{"/etc/feat.conf", "~/.featrc"},
+					Bugs:         []string{"None known."},
+					Authors:      []string{"A. Author", "B. Author"},
+					Homepage:     "https://example.test/feat",
+					License:      "MIT",
+					Copyright:    "Copyright (c) 2026 Example",
+					Version:      "1.2.3",
+					SourceURL:    "https://example.test/feat/src",
+				},
 			},
+			{Name: "beta", Hidden: true, Desc: "Hidden command"},
+			{Name: "gamma", Deprecated: &etcli.Deprecation{Message: "legacy", Replacement: "alpha"}, Desc: "Deprecated command"},
+			{
+				Name:  "delta",
+				Desc:  "Group command",
+				Flags: []etcli.Flag{{Long: "--dflag", Kind: etcli.String, Desc: "Group flag"}},
+				Cmds: []etcli.Cmd{
+					{Name: "dx", Desc: "Leaf x", Flags: []etcli.Flag{{Long: "--xflag", Kind: etcli.Int, Desc: "X flag"}}, Positionals: []etcli.Positional{{Name: "item"}}},
+					{Name: "dy", Deprecated: &etcli.Deprecation{Message: "gone"}, Desc: "Deprecated leaf"},
+					{Name: "dz", Hidden: true, Desc: "Hidden leaf", Aliases: []string{"zz"}},
+				},
+			},
+			{Name: "epsilon", Aliases: []string{"eps", "e"}, Cmds: []etcli.Cmd{{Name: "inner"}}},
 		},
-		{Name: "epsilon", Aliases: []string{"eps", "e"}, Cmds: []etcli.Cmd{{Name: "inner"}}},
-	},
+	}
 }
 
 func noSpaces(s string) string {

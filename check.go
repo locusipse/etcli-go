@@ -123,6 +123,7 @@ func (c *checker) node(n *Cmd, path []string, inherited []Flag) {
 
 	for i := range n.Flags {
 		c.flag(&n.Flags[i])
+		c.completion("flag", n.Flags[i].Long, n.Flags[i].Completion)
 	}
 
 	seenOptional := false
@@ -147,6 +148,7 @@ func (c *checker) node(n *Cmd, path []string, inherited []Flag) {
 				c.add("positional %q is required and has a default; make it Optional or drop the default", p.Name)
 			}
 		}
+		c.completion("positional", p.Name, p.Completion)
 		if p.Optional {
 			seenOptional = true
 		} else if seenOptional {
@@ -158,6 +160,7 @@ func (c *checker) node(n *Cmd, path []string, inherited []Flag) {
 	}
 	c.fieldNames(n, combined, own)
 	c.groups(n, combined)
+	c.doc(&n.Doc)
 	c.handler(n, combined)
 
 	for i := range n.Cmds {
@@ -272,6 +275,86 @@ func (c *checker) flag(f *Flag) {
 		}
 		if f.Required {
 			c.add("flag %q is Required and has a Default; pick one", f.Long)
+		}
+	}
+}
+
+// completion checks the hint of a flag or positional; what is "flag" or
+// "positional".
+func (c *checker) completion(what, name string, h Completion) {
+	switch h.Kind {
+	case CompleteNone:
+		if len(h.Values) != 0 {
+			c.add("%s %q has completion Values but kind none", what, name)
+		}
+	case CompleteValues:
+		if len(h.Values) == 0 {
+			c.add("%s %q has completion kind values with no Values", what, name)
+		}
+		for i, v := range h.Values {
+			if v == "" {
+				c.add("%s %q has an empty completion value", what, name)
+			}
+			for j := 0; j < len(v); j++ {
+				if !isSafeChar(v[j]) {
+					c.add("completion value %q of %s %q has an unsafe character; use letters, digits and - _ . / @ %% + , =", v, what, name)
+					break
+				}
+			}
+			for _, other := range h.Values[i+1:] {
+				if v == other {
+					c.add("%s %q has the duplicate completion value %q", what, name, v)
+				}
+			}
+		}
+	case CompleteFiles, CompleteDirectories, CompleteDynamic:
+		if len(h.Values) != 0 {
+			c.add("%s %q has completion kind %s, which takes no Values", what, name, h.Kind)
+		}
+	default:
+		c.add("%s %q has an unknown completion kind %d", what, name, int(h.Kind))
+	}
+}
+
+// doc checks the documentation metadata of a command.
+func (c *checker) doc(d *Doc) {
+	for i, e := range d.Examples {
+		if e.Command == "" {
+			c.add("doc example %d has an empty Command", i+1)
+		}
+		if e.Title == "" {
+			continue
+		}
+		for _, other := range d.Examples[i+1:] {
+			if other.Title == e.Title {
+				c.add("duplicate doc example title %q", e.Title)
+			}
+		}
+	}
+	for i, e := range d.ExitStatuses {
+		if e.Code < 0 || e.Code > 255 {
+			c.add("doc exit status %d is outside 0-255", e.Code)
+		}
+		if e.Desc == "" {
+			c.add("doc exit status %d has an empty Desc", e.Code)
+		}
+		for _, other := range d.ExitStatuses[i+1:] {
+			if other.Code == e.Code {
+				c.add("duplicate doc exit status %d", e.Code)
+			}
+		}
+	}
+	for _, list := range []struct {
+		items []string
+		what  string
+	}{
+		{d.Notes, "note"}, {d.SeeAlso, "see-also entry"}, {d.Files, "file entry"},
+		{d.Bugs, "bug entry"}, {d.Authors, "author entry"},
+	} {
+		for _, item := range list.items {
+			if item == "" {
+				c.add("empty doc %s", list.what)
+			}
 		}
 	}
 }

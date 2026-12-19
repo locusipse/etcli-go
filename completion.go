@@ -55,10 +55,11 @@ func ParseShell(name string) (Shell, bool) {
 // Differences from etcli-zig, all deliberate (see CHANGELOG.md):
 //   - Aliases of commands are offered and followed; etcli-zig offers none.
 //   - A Path positional completes file names; etcli-zig's offers nothing.
-//   - There are no completion hints. A Choice flag completes its Choices and a
-//     Path flag or positional completes files; there is no directories-only
-//     hint, no fixed values for other positionals and no dynamic completion
-//     (a script that asks the program for values).
+//   - The tree's Completion hints are recorded by WriteSchema but not used by
+//     the scripts. A Choice flag completes its Choices and a Path flag or
+//     positional completes files, whatever the hint says; there is no
+//     directories-only completion, no fixed values for other positionals and
+//     no dynamic completion (a script that asks the program for values).
 //   - There is no option to include hidden entries: the signature has none.
 //   - zsh's script keeps the walk in the variable node, because etcli-zig's
 //     declares path, which is tied to $PATH in zsh.

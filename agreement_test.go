@@ -152,6 +152,73 @@ func TestHelpAgreement(t *testing.T) {
 	}
 }
 
+// TestSnapshotSchema compares the schema of etcli-zig's snapshot tree with
+// its snapshot file, copied unchanged: one line, no trailing newline.
+func TestSnapshotSchema(t *testing.T) {
+	want := readTestdata(t, "schema/tool.schema.json")
+	var got bytes.Buffer
+	if err := etcli.WriteSchema(&got, snapshotTree, etcli.SchemaOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	if got.String() != string(want) {
+		t.Errorf("schema differs from etcli-zig's snapshot\n--- got\n%s\n--- want\n%s", got.String(), want)
+	}
+}
+
+var schemaVariants = []struct {
+	name string
+	opts etcli.SchemaOptions
+}{
+	{"default", etcli.SchemaOptions{}},
+	{"hidden", etcli.SchemaOptions{IncludeHidden: true}},
+	{"nodep", etcli.SchemaOptions{ExcludeDeprecated: true}},
+	{"hidden-nodep", etcli.SchemaOptions{IncludeHidden: true, ExcludeDeprecated: true}},
+	{"noinherited", etcli.SchemaOptions{ExcludeInheritedFlags: true}},
+	{"nodocs", etcli.SchemaOptions{ExcludeDocs: true}},
+	{"noenv", etcli.SchemaOptions{ExcludeEnv: true}},
+	{"tree", etcli.SchemaOptions{IncludeCommandTree: true}},
+	{"tree-hidden", etcli.SchemaOptions{IncludeCommandTree: true, IncludeHidden: true}},
+	{"bare", etcli.SchemaOptions{
+		IncludeCommandTree: true, ExcludeDeprecated: true, ExcludeDocs: true, ExcludeEnv: true, ExcludeInheritedFlags: true,
+	}},
+}
+
+// TestSchemaAgreement compares the schema of the feature, inherited and
+// environment trees, under each set of options, with etcli-zig's
+// cli.schema.json for the same trees (schema.txt, written by the generator).
+// The snapshot tree is compared by TestSnapshotSchema.
+func TestSchemaAgreement(t *testing.T) {
+	if _, err := os.Stat(filepath.Join("testdata", "etcli-zig", "schema.txt")); os.IsNotExist(err) {
+		t.Skip("testdata/etcli-zig/schema.txt is not generated yet; see testdata/etcli-zig/SOURCE")
+	}
+	want := readLines(t, "schema.txt")
+	trees := []struct {
+		name string
+		root etcli.Cmd
+	}{
+		{"feat", featureTree}, {"inherited", inheritedTree}, {"envt", envTree},
+	}
+	used := 0
+	for _, tree := range trees {
+		for _, v := range schemaVariants {
+			label := tree.name + " " + v.name
+			used++
+			t.Run(label, func(t *testing.T) {
+				w, ok := want[label]
+				if !ok {
+					t.Fatalf("no case %q in schema.txt", label)
+				}
+				if got := schemaOf(t, tree.root, v.opts); got != w {
+					t.Errorf("schema differs from etcli-zig's\n--- got\n%s\n--- want\n%s", got, w)
+				}
+			})
+		}
+	}
+	if len(want) != used {
+		t.Errorf("schema.txt has %d cases, the test has %d", len(want), used)
+	}
+}
+
 // outcome renders what Parse made of argv as the generator does: the error
 // line without its newline, "help <path>" or "ok <tag>".
 func outcome(root etcli.Cmd, argv []string) string {

@@ -9,22 +9,36 @@ help/*.txt
     tool.txt, inherited-parent.txt and inherited-leaf.txt, the plain help
     pages of its snapshot trees (integration_tests/snapshot_tree.zig).
 
-help.frames, errors.txt, env.txt
+schema/tool.schema.json
+    Copied unchanged from integration_tests/snapshots/schema/ of that
+    commit: cli.schema.json(root, .{}) for the same snapshot tree, one line
+    with no trailing newline. TestSnapshotSchema compares WriteSchema's output
+    with it. The checkout it was copied from has the same help/*.txt; its
+    commit was not read when copying, so the commit above is assumed.
+
+help.frames, errors.txt, env.txt, schema.txt
     Written by generator/main.zig, a program that depends on etcli-zig by path
     and prints what etcli-zig itself produces for the trees that
     agreement_test.go rebuilds in Go: help pages for the snapshot trees and a
     feature tree (plain, coloured, compact, with hidden and deprecated
     entries shown or left out), the error line or outcome of cli.parse for each
-    argv case, and the argv cli.withEnv returns for each environment case.
+    argv case, the argv cli.withEnv returns for each environment case, and
+    cli.schema.json of the feature, inherited and environment trees under ten
+    sets of options (TestSchemaAgreement).
     help.frames holds one frame per page: a line "@@@ <name> <byte length>",
-    the page, and a newline. errors.txt and env.txt hold one case per line,
-    "<name><TAB><outcome>".
+    the page, and a newline. errors.txt, env.txt and schema.txt hold one case
+    per line, "<name><TAB><outcome>" (schema.txt: "<tree> <options><TAB><json>").
+    schema.txt is not generated yet: TestSchemaAgreement skips until it exists.
 
-    The generator is built outside both repositories, with
-    build.zig and build.zig.zon in generator/ (the dependency path
-    pointing at an etcli-zig checkout at that commit and main.zig in src/):
+    The generator is built outside both repositories, with build.zig and
+    build.zig.zon in generator/ (the dependency path pointing at an etcli-zig
+    checkout at that commit, and main.zig in src/):
 
         zig build && ./zig-out/bin/agree > out.txt
 
-    and out.txt is split into the three files. To regenerate after etcli-zig
-    changes, rebuild the Go trees in agreement_test.go to match.
+    out.txt is then split into the four files. The lines that start with "E ",
+    "V " or "S " go to errors.txt, env.txt and schema.txt, with that prefix
+    removed. The frames go to help.frames: each starts with its "@@@" header
+    line, and its page is as many bytes long as the header says. To
+    regenerate after etcli-zig changes, rebuild the Go trees in
+    agreement_test.go to match.

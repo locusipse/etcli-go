@@ -58,6 +58,29 @@ func TestCheckAcceptsValidTree(t *testing.T) {
 	}
 }
 
+// TestCheckAcceptsDocAndCompletion checks that a full Doc and every valid
+// completion hint pass.
+func TestCheckAcceptsDocAndCompletion(t *testing.T) {
+	root := checkBase()
+	x := &root.Cmds[1]
+	x.Flags = []etcli.Flag{
+		{Long: "--a", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{"a", "b-c", "d/e@f+g,h=i%j.k_l"}}},
+		{Long: "--b", Completion: etcli.Completion{Kind: etcli.CompleteFiles}},
+		{Long: "--c", Completion: etcli.Completion{Kind: etcli.CompleteDirectories}},
+		{Long: "--d", Completion: etcli.Completion{Kind: etcli.CompleteDynamic}},
+	}
+	x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{"one"}}}}
+	x.Doc = etcli.Doc{
+		Examples:     []etcli.DocExample{{Command: "tool x"}, {Command: "tool x --a a"}, {Title: "T", Command: "c", Desc: "d"}},
+		ExitStatuses: []etcli.ExitStatus{{Code: 0, Desc: "ok"}, {Code: 255, Desc: "max"}},
+		SeeAlso:      []string{"a(1)"}, Notes: []string{"n"}, Files: []string{"f"}, Bugs: []string{"b"}, Authors: []string{"a"},
+		Homepage: "h", License: "l", Copyright: "c", Version: "v", SourceURL: "s",
+	}
+	if err := etcli.Check(root); err != nil {
+		t.Fatal(err)
+	}
+}
+
 // TestCheckRules has one case per rule of etcli-zig's validate that Check
 // takes over (an empty value name cannot arise, see below) and per rule Check
 // adds.
@@ -221,6 +244,83 @@ func TestCheckRules(t *testing.T) {
 			x.Flags = []etcli.Flag{{Long: "--a"}}
 			x.FlagGroups = []etcli.FlagGroup{{Name: "g", Mode: etcli.GroupMode(9), Flags: []string{"--a"}}}
 		}, "unknown mode 9"},
+		{"flag completion unknown kind", func(r, x *etcli.Cmd) {
+			x.Flags = []etcli.Flag{{Long: "--a", Completion: etcli.Completion{Kind: 9}}}
+		}, `flag "--a" has an unknown completion kind 9`},
+		{"flag completion none with values", func(r, x *etcli.Cmd) {
+			x.Flags = []etcli.Flag{{Long: "--a", Completion: etcli.Completion{Values: []string{"a"}}}}
+		}, `flag "--a" has completion Values but kind none`},
+		{"flag completion values empty", func(r, x *etcli.Cmd) {
+			x.Flags = []etcli.Flag{{Long: "--a", Completion: etcli.Completion{Kind: etcli.CompleteValues}}}
+		}, `flag "--a" has completion kind values with no Values`},
+		{"flag completion empty value", func(r, x *etcli.Cmd) {
+			x.Flags = []etcli.Flag{{Long: "--a", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{"a", ""}}}}
+		}, `flag "--a" has an empty completion value`},
+		{"flag completion unsafe value", func(r, x *etcli.Cmd) {
+			x.Flags = []etcli.Flag{{Long: "--a", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{"a b"}}}}
+		}, `completion value "a b" of flag "--a" has an unsafe character; use letters, digits and - _ . / @ % + , =`},
+		{"flag completion duplicate value", func(r, x *etcli.Cmd) {
+			x.Flags = []etcli.Flag{{Long: "--a", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{"a", "b", "a"}}}}
+		}, `flag "--a" has the duplicate completion value "a"`},
+		{"flag completion files with values", func(r, x *etcli.Cmd) {
+			x.Flags = []etcli.Flag{{Long: "--a", Completion: etcli.Completion{Kind: etcli.CompleteFiles, Values: []string{"a"}}}}
+		}, `flag "--a" has completion kind files, which takes no Values`},
+		{"flag completion directories with values", func(r, x *etcli.Cmd) {
+			x.Flags = []etcli.Flag{{Long: "--a", Completion: etcli.Completion{Kind: etcli.CompleteDirectories, Values: []string{"a"}}}}
+		}, `flag "--a" has completion kind directories, which takes no Values`},
+		{"flag completion dynamic with values", func(r, x *etcli.Cmd) {
+			x.Flags = []etcli.Flag{{Long: "--a", Completion: etcli.Completion{Kind: etcli.CompleteDynamic, Values: []string{"a"}}}}
+		}, `flag "--a" has completion kind dynamic, which takes no Values`},
+		{"positional completion unknown kind", func(r, x *etcli.Cmd) {
+			x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Kind: -1}}}
+		}, `positional "p" has an unknown completion kind -1`},
+		{"positional completion none with values", func(r, x *etcli.Cmd) {
+			x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Values: []string{"a"}}}}
+		}, `positional "p" has completion Values but kind none`},
+		{"positional completion values empty", func(r, x *etcli.Cmd) {
+			x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Kind: etcli.CompleteValues}}}
+		}, `positional "p" has completion kind values with no Values`},
+		{"positional completion empty value", func(r, x *etcli.Cmd) {
+			x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{""}}}}
+		}, `positional "p" has an empty completion value`},
+		{"positional completion unsafe value", func(r, x *etcli.Cmd) {
+			x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{"$x"}}}}
+		}, `completion value "$x" of positional "p" has an unsafe character; use letters, digits and - _ . / @ % + , =`},
+		{"positional completion duplicate value", func(r, x *etcli.Cmd) {
+			x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Kind: etcli.CompleteValues, Values: []string{"a", "a"}}}}
+		}, `positional "p" has the duplicate completion value "a"`},
+		{"positional completion files with values", func(r, x *etcli.Cmd) {
+			x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Kind: etcli.CompleteFiles, Values: []string{"a"}}}}
+		}, `positional "p" has completion kind files, which takes no Values`},
+		{"positional completion directories with values", func(r, x *etcli.Cmd) {
+			x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Kind: etcli.CompleteDirectories, Values: []string{"a"}}}}
+		}, `positional "p" has completion kind directories, which takes no Values`},
+		{"positional completion dynamic with values", func(r, x *etcli.Cmd) {
+			x.Positionals = []etcli.Positional{{Name: "p", Completion: etcli.Completion{Kind: etcli.CompleteDynamic, Values: []string{"a"}}}}
+		}, `positional "p" has completion kind dynamic, which takes no Values`},
+		{"doc example without a command", func(r, x *etcli.Cmd) {
+			x.Doc.Examples = []etcli.DocExample{{Command: "tool x"}, {Title: "t"}}
+		}, "check: tool x: doc example 2 has an empty Command"},
+		{"doc example title twice", func(r, x *etcli.Cmd) {
+			x.Doc.Examples = []etcli.DocExample{{Title: "t", Command: "a"}, {Title: "t", Command: "b"}}
+		}, `duplicate doc example title "t"`},
+		{"doc exit status without a Desc", func(r, x *etcli.Cmd) {
+			x.Doc.ExitStatuses = []etcli.ExitStatus{{Code: 2}}
+		}, "doc exit status 2 has an empty Desc"},
+		{"doc exit status twice", func(r, x *etcli.Cmd) {
+			x.Doc.ExitStatuses = []etcli.ExitStatus{{Code: 1, Desc: "a"}, {Code: 1, Desc: "b"}}
+		}, "duplicate doc exit status 1"},
+		{"doc exit status above 255", func(r, x *etcli.Cmd) {
+			x.Doc.ExitStatuses = []etcli.ExitStatus{{Code: 256, Desc: "a"}}
+		}, "doc exit status 256 is outside 0-255"},
+		{"doc exit status below 0", func(r, x *etcli.Cmd) {
+			x.Doc.ExitStatuses = []etcli.ExitStatus{{Code: -1, Desc: "a"}}
+		}, "doc exit status -1 is outside 0-255"},
+		{"doc empty note", func(r, x *etcli.Cmd) { x.Doc.Notes = []string{"a", ""} }, "empty doc note"},
+		{"doc empty see-also", func(r, x *etcli.Cmd) { x.Doc.SeeAlso = []string{""} }, "empty doc see-also entry"},
+		{"doc empty file", func(r, x *etcli.Cmd) { x.Doc.Files = []string{""} }, "empty doc file entry"},
+		{"doc empty bug", func(r, x *etcli.Cmd) { x.Doc.Bugs = []string{""} }, "empty doc bug entry"},
+		{"doc empty author", func(r, x *etcli.Cmd) { x.Doc.Authors = []string{""} }, "empty doc author entry"},
 		{"VAL-3 same path after aliases", func(r, x *etcli.Cmd) { r.Cmds = append(r.Cmds, etcli.Cmd{Name: "other", Aliases: []string{"x"}}) }, "same as that of"},
 	}
 	for _, tc := range cases {

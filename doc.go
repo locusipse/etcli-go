@@ -32,6 +32,11 @@
 // WriteCompletion writes a bash, zsh or fish completion script, and
 // Options.Completion adds a completion built-in to Run.
 //
-// Man pages and the command schema are not in this package yet. The package
-// imports only the Go standard library.
+// WriteSchema writes the command schema as etcli-zig's JSON: each command's
+// path, flags, groups and positionals, with the documentation in Cmd.Doc and
+// the hints in Flag.Completion and Positional.Completion, which only the
+// schema records.
+//
+// Man pages are not in this package yet. The package imports only the Go
+// standard library.
 package etcli

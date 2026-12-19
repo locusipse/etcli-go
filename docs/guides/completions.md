@@ -13,6 +13,9 @@ A value is completed in each way it can be typed: after the flag
 the three words it splits `--format=j` into. After a lone `--` nothing is a
 flag or a command any more: only the positionals complete.
 
+A `Completion` hint on a flag or positional goes to the [schema](schema.md),
+not to the scripts: they ignore it.
+
 The script depends on the tree alone. It never runs the program, so values a
 program knows only at run time, such as host names, are not completed.
 
@@ -119,7 +122,7 @@ differ on purpose in these ways:
 | `bash` has no `-o default` or `compopt`: a path flag does not enter folders. | `compopt -o filenames` runs before file names are offered. |
 | The walk of the line is a variable called `path`, which empties `$PATH` in zsh. | The variable is `node`. |
 | `--` is not special. | `--` ends the flags and commands. |
-| A hint says what a value offers: fixed values, files, directories, dynamic. Positionals take fixed values. | There are no hints. A `Choice` flag completes its choices, a `Path` flag or positional completes files, and the `completion` built-in's shell argument completes `bash zsh fish`. There is no directories-only hint and no fixed values on a positional of your own. |
+| A hint says what a value offers: fixed values, files, directories, dynamic. Positionals take fixed values. | The tree's `Completion` hints are recorded by `WriteSchema` and not used by the scripts. A `Choice` flag completes its choices, a `Path` flag or positional completes files, and the `completion` built-in's shell argument completes `bash zsh fish`. There is no directories-only completion and no fixed values on a positional of your own. |
 | `cli.Completion.dynamic` runs the program on Tab. | Not supported: the scripts never run the program. |
 | `scriptWithOptions` can include hidden entries. | `WriteCompletion` takes no options: hidden entries are never offered. |
 | A `completion` command the program writes itself. | `Options.Completion`, a built-in command, since Go has no compile-time generation. `WriteCompletion` and `ParseShell` serve a program that writes its own. |

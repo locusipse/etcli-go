@@ -4,8 +4,12 @@
 //!   @@@ <name> <byte length>\n<bytes>\n      one frame per help page
 //!   E <name>\t<outcome>                       one line per parse case
 //!   V <name>\t<tokens>                        one line per withEnv case
+//!   S <tree> <variant>\t<json>                one line per schema: cli.schema.json
+//!                                             of a tree under one set of options
 //!
 //! The trees here are mirrored by hand in etcli-go's tests (agreement_test.go).
+//! The snapshot tree's Doc (integration_tests/snapshot_tree.zig) is not here, so
+//! no schema is written for it; its schema is the copied snapshot file.
 
 const std = @import("std");
 const cli = @import("cli");
@@ -124,7 +128,7 @@ const feat = cli.Cmd{
             .desc = "Alpha command",
             .long_desc = "Long alpha description.\n  Indented line.",
             .flags = &.{
-                .{ .long = "--out", .short = 'o', .aliases = &.{ "--output", "--dest" }, .kind = .string, .desc = "Output file" },
+                .{ .long = "--out", .short = 'o', .aliases = &.{ "--output", "--dest" }, .kind = .string, .desc = "Output file", .completion = cli.Completion.files },
                 .{ .long = "--size", .kind = .int, .default = .{ .int = -3 }, .desc = "Size" },
                 .{ .long = "--ratio", .kind = .float, .default = .{ .float = 2.0 }, .desc = "Ratio" },
                 .{ .long = "--limit", .kind = .float, .default = .{ .float = 0.125 } },
@@ -135,8 +139,8 @@ const feat = cli.Cmd{
                 .{ .long = "--tiny", .kind = .duration, .default = .{ .duration = 1_234 } },
                 .{ .long = "--mode", .kind = .choice, .choices = &.{ "a", "b", "c" }, .default = .{ .choice = "b" }, .desc = "Mode" },
                 .{ .long = "--path", .kind = .path, .default = .{ .path = "/tmp/x" }, .desc = "Path" },
-                .{ .long = "--label", .kind = .string, .default = .{ .string = "hi" }, .desc = "Label" },
-                .{ .long = "--names", .kind = .string, .list = true, .desc = "Names" },
+                .{ .long = "--label", .kind = .string, .default = .{ .string = "hi" }, .desc = "Label", .completion = cli.Completion.valueChoices(&.{ "hi", "yo", "a-b_c.d/e@f%g+h,i=j" }) },
+                .{ .long = "--names", .kind = .string, .list = true, .desc = "Names", .completion = cli.Completion.directories },
                 .{ .long = "--on", .kind = .bool, .default = .{ .bool = true }, .desc = "On" },
                 .{ .long = "--need", .kind = .string, .required = true, .desc = "Needed" },
                 .{ .long = "--maybe", .kind = .int },
@@ -153,14 +157,34 @@ const feat = cli.Cmd{
                 .{ .name = "a-very-long-group-name", .mode = .required_one, .flags = &.{ "--mode", "--path" }, .desc = "Long group." },
             },
             .positionals = &.{
-                .{ .name = "src", .kind = .path, .desc = "Source" },
-                .{ .name = "dst", .required = false, .default = .{ .string = "out" }, .desc = "Destination" },
-                .{ .name = "n", .kind = .int, .required = false, .default = .{ .int = 7 } },
+                .{ .name = "src", .kind = .path, .desc = "Source", .completion = cli.Completion.files },
+                .{ .name = "dst", .required = false, .default = .{ .string = "out" }, .desc = "Destination", .completion = cli.Completion.valueChoices(&.{ "out", "err" }) },
+                .{ .name = "n", .kind = .int, .required = false, .default = .{ .int = 7 }, .completion = cli.Completion.directories },
                 .{ .name = "t", .kind = .duration, .required = false, .default = .{ .duration = 7_200_000_000_000 }, .desc = "Time" },
                 .{ .name = "flag", .kind = .bool, .required = false },
                 .{ .name = "a-long-positional-name", .kind = .float, .required = false, .desc = "Long" },
             },
             .rest_field = "rest",
+            .doc = .{
+                .examples = &.{
+                    .{ .command = "feat alpha in" },
+                    .{ .title = "Titled", .command = "feat alpha --out x in", .desc = "Writes to x." },
+                },
+                .exit_codes = &.{
+                    .{ .code = 0, .desc = "Success." },
+                    .{ .code = 3, .desc = "Partial failure." },
+                },
+                .see_also = &.{ "feat(1)", "other(7)" },
+                .notes = &.{ "First note.", "Second \"quoted\" note." },
+                .files = &.{ "/etc/feat.conf", "~/.featrc" },
+                .bugs = &.{"None known."},
+                .authors = &.{ "A. Author", "B. Author" },
+                .homepage = "https://example.test/feat",
+                .license = "MIT",
+                .copyright = "Copyright (c) 2026 Example",
+                .version = "1.2.3",
+                .source_url = "https://example.test/feat/src",
+            },
         },
         .{ .name = "beta", .hidden = true, .desc = "Hidden command" },
         .{ .name = "gamma", .deprecated = .{ .message = "legacy", .replacement = "alpha" }, .desc = "Deprecated command" },
@@ -523,6 +547,36 @@ fn writeEnv(w: *std.Io.Writer, c: Case) !void {
     try w.print("\n", .{});
 }
 
+const SchemaVariant = struct { name: []const u8, opts: cli.schema.Options };
+
+// Each set of options etcli-go's SchemaOptions can express, alone and combined.
+const schema_variants = [_]SchemaVariant{
+    .{ .name = "default", .opts = .{} },
+    .{ .name = "hidden", .opts = .{ .include_hidden = true } },
+    .{ .name = "nodep", .opts = .{ .include_deprecated = false } },
+    .{ .name = "hidden-nodep", .opts = .{ .include_hidden = true, .include_deprecated = false } },
+    .{ .name = "noinherited", .opts = .{ .include_inherited_flags = false } },
+    .{ .name = "nodocs", .opts = .{ .include_docs = false } },
+    .{ .name = "noenv", .opts = .{ .include_env_metadata = false } },
+    .{ .name = "tree", .opts = .{ .include_command_tree = true } },
+    .{ .name = "tree-hidden", .opts = .{ .include_command_tree = true, .include_hidden = true } },
+    .{ .name = "bare", .opts = .{
+        .include_command_tree = true,
+        .include_deprecated = false,
+        .include_docs = false,
+        .include_env_metadata = false,
+        .include_inherited_flags = false,
+    } },
+};
+
+// The schema is one line of JSON: strings escape their newlines and tabs.
+fn schemaLines(comptime root: cli.Cmd, comptime tree: []const u8, w: *std.Io.Writer) !void {
+    inline for (schema_variants) |v| {
+        const text = comptime cli.schema.json(root, v.opts);
+        try w.print("S {s} {s}\t{s}\n", .{ tree, v.name, text });
+    }
+}
+
 comptime {
     cli.validate(tool);
     cli.validate(inherited);
@@ -552,5 +606,8 @@ pub fn main(init: std.process.Init) !void {
     }, w);
     inline for (err_cases) |c| try writeOutcome(errtool, w, c);
     inline for (env_cases) |c| try writeEnv(w, c);
+    try schemaLines(feat, "feat", w);
+    try schemaLines(inherited, "inherited", w);
+    try schemaLines(envtool, "envt", w);
     try w.flush();
 }
