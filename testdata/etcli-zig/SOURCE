@@ -13,8 +13,7 @@ schema/tool.schema.json
     Copied unchanged from integration_tests/snapshots/schema/ of that
     commit: cli.schema.json(root, .{}) for the same snapshot tree, one line
     with no trailing newline. TestSnapshotSchema compares WriteSchema's output
-    with it. The checkout it was copied from has the same help/*.txt; its
-    commit was not read when copying, so the commit above is assumed.
+    with it.
 
 help.frames, errors.txt, env.txt, schema.txt
     Written by generator/main.zig, a program that depends on etcli-zig by path
@@ -28,7 +27,6 @@ help.frames, errors.txt, env.txt, schema.txt
     help.frames holds one frame per page: a line "@@@ <name> <byte length>",
     the page, and a newline. errors.txt, env.txt and schema.txt hold one case
     per line, "<name><TAB><outcome>" (schema.txt: "<tree> <options><TAB><json>").
-    schema.txt is not generated yet: TestSchemaAgreement skips until it exists.
 
     The generator is built outside both repositories, with build.zig and
     build.zig.zon in generator/ (the dependency path pointing at an etcli-zig

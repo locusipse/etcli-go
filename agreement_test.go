@@ -188,9 +188,6 @@ var schemaVariants = []struct {
 // cli.schema.json for the same trees (schema.txt, written by the generator).
 // The snapshot tree is compared by TestSnapshotSchema.
 func TestSchemaAgreement(t *testing.T) {
-	if _, err := os.Stat(filepath.Join("testdata", "etcli-zig", "schema.txt")); os.IsNotExist(err) {
-		t.Skip("testdata/etcli-zig/schema.txt is not generated yet; see testdata/etcli-zig/SOURCE")
-	}
 	want := readLines(t, "schema.txt")
 	trees := []struct {
 		name string
