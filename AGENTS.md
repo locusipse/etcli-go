@@ -21,6 +21,7 @@ for Go. This guide adds only what is specific to this repository.
 | Values: etcli-zig's duration syntax, numbers | [value.go](value.go) |
 | Help text and its layout | [help.go](help.go) |
 | Shell completion scripts, the `completion` built-in, and their pinned output | [completion.go](completion.go), [completion_test.go](completion_test.go), [completion_behaviour_test.go](completion_behaviour_test.go), [completion_zsh_test.go](completion_zsh_test.go), [completion_builtin_test.go](completion_builtin_test.go), [testdata/completion/](testdata/completion/), [docs/guides/completions.md](docs/guides/completions.md) |
+| The command schema (`WriteSchema`), `Doc` and completion hints, and the etcli-zig snapshot it matches | [schema.go](schema.go), [schema_test.go](schema_test.go), [testdata/etcli-zig/schema/](testdata/etcli-zig/schema/), [docs/guides/schema.md](docs/guides/schema.md) |
 | Parse errors and the `error:` line | [errors.go](errors.go) |
 | The environment fallback (`WithEnv`) | [env.go](env.go) |
 | `Run`, `Dispatch`, `Main`, exit codes, colour | [run.go](run.go) |

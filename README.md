@@ -13,18 +13,19 @@ byte for byte against etcli-zig's own output; it is not compared with
 etcli-cpp.
 
 It writes shell completions for bash, zsh and fish (its own scripts, not
-etcli-zig's). It does not generate man pages or a command schema yet, and it
-has no dependency beyond the Go standard library.
+etcli-zig's) and the command schema as JSON, the same as etcli-zig's. It does
+not generate man pages yet, and it has no dependency beyond the Go standard
+library.
 
 ## Status
 
-Status (2026-12-18): the core is in place and agrees with etcli-zig. It
+Status (2026-12-19): the core is in place and agrees with etcli-zig. It
 covers the tree types and `Check`, `Parse`, typed handlers, `Dispatch`,
-`WriteHelp`, `WriteCompletion`, `WithEnv`, `Run` and `Main`, parse errors with
-suggestions, and etcli-zig's duration syntax.
+`WriteHelp`, `WriteCompletion`, `WriteSchema`, `WithEnv`, `Run` and `Main`,
+parse errors with suggestions, and etcli-zig's duration syntax.
 
-Not yet: man pages, the command schema, and a release. There is
-no tagged version, so the API can still change.
+Not yet: man pages and a release. There is no tagged version, so the API can
+still change.
 
 Go cannot check a tree when it compiles, as Zig and C++ do. `Check` reports
 every defect of a tree at once; call it in one test of your program. `Run`

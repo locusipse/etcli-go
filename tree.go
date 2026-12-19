@@ -79,6 +79,87 @@ func (m GroupMode) label() string {
 	return "unknown"
 }
 
+// CompletionKind is where a flag's or positional's value completions come
+// from. The zero value is CompleteNone.
+type CompletionKind int
+
+// The completion kinds. They are data: WriteSchema records them and
+// WriteCompletion does not read them.
+//
+// CompleteDynamic is a marker only. Unlike etcli-zig's Completion.dynamic it
+// carries no callback, there is no __complete command, and Check cannot
+// require one.
+const (
+	CompleteNone        CompletionKind = iota // "none"
+	CompleteValues                            // "values": the fixed words in Values
+	CompleteFiles                             // "files"
+	CompleteDirectories                       // "directories"
+	CompleteDynamic                           // "dynamic"
+)
+
+// String returns the name the schema uses: none, values, files, directories
+// or dynamic.
+func (k CompletionKind) String() string {
+	switch k {
+	case CompleteNone:
+		return "none"
+	case CompleteValues:
+		return "values"
+	case CompleteFiles:
+		return "files"
+	case CompleteDirectories:
+		return "directories"
+	case CompleteDynamic:
+		return "dynamic"
+	}
+	return "unknown"
+}
+
+// Completion is a value-completion hint. It is data only: the schema records
+// it and the completion scripts do not read it.
+type Completion struct {
+	// Kind is where the completions come from.
+	Kind CompletionKind
+	// Values are the fixed words of a CompleteValues hint, and only of that
+	// kind.
+	Values []string
+}
+
+// Doc is documentation-only metadata of one command. WriteSchema writes it
+// under "docs"; help, Parse and Dispatch ignore it. A zero Doc is empty, but
+// WriteSchema still writes "docs" for it, with empty arrays and "" strings.
+type Doc struct {
+	// Examples are sample command lines.
+	Examples []DocExample
+	// ExitStatuses describe the exit codes of the command.
+	ExitStatuses []ExitStatus
+	// SeeAlso, Notes, Files, Bugs and Authors are lists of lines; none may
+	// be empty.
+	SeeAlso, Notes, Files, Bugs, Authors []string
+	// Homepage, License, Copyright, Version and SourceURL are free text.
+	Homepage, License, Copyright, Version, SourceURL string
+}
+
+// DocExample is one sample command line of a Doc.
+type DocExample struct {
+	// Title names the example; it may be empty, but a title is unique within
+	// the command.
+	Title string
+	// Command is the command line; it is not empty.
+	Command string
+	// Desc says what the example does.
+	Desc string
+}
+
+// ExitStatus describes one exit code of a Doc.
+type ExitStatus struct {
+	// Code is the exit code, 0 to 255. It is an int, where etcli-zig's
+	// ExitCode is a u8, so Check rejects a value outside the range.
+	Code int
+	// Desc says when the command exits with it; it is not empty.
+	Desc string
+}
+
 // Deprecation marks a command or flag deprecated. It keeps working; help
 // shows the note and Run warns on stderr. A deprecation needs a Message or a
 // Replacement.
@@ -100,8 +181,10 @@ type Cmd struct {
 	Name string
 	// Aliases are other spellings that match the same command.
 	Aliases []string
-	// Hidden omits the command from help unless HelpOptions.IncludeHidden is
-	// set. It still parses.
+	// Hidden omits the command from help, completion and the schema. Help
+	// shows it again with HelpOptions.IncludeHidden and the schema with
+	// SchemaOptions.IncludeHidden; completion has no such option. It still
+	// parses.
 	Hidden bool
 	// Deprecated marks the command deprecated; Run warns when it is invoked.
 	Deprecated *Deprecation
@@ -128,6 +211,8 @@ type Cmd struct {
 	// Rest names the field of a handler's struct that collects the extra
 	// positional tokens, in exported form. It implies AllowExtraPositionals.
 	Rest string
+	// Doc is documentation-only metadata, written by WriteSchema.
+	Doc Doc
 	// Cmds are the children.
 	Cmds []Cmd
 	// Run is the command's handler, made with Handle.
@@ -142,7 +227,10 @@ type Flag struct {
 	Aliases []string
 	// Short is one ASCII letter or digit, written -c. h is reserved.
 	Short rune
-	// Hidden omits the flag from help unless requested. It still parses.
+	// Hidden omits the flag from help, completion and the schema. Help shows
+	// it again with HelpOptions.IncludeHidden and the schema with
+	// SchemaOptions.IncludeHidden; completion has no such option. It still
+	// parses.
 	Hidden bool
 	// Deprecated marks the flag deprecated; Run warns when it is used.
 	Deprecated *Deprecation
@@ -169,6 +257,9 @@ type Flag struct {
 	Required bool
 	// Env names an environment variable Run reads as a fallback.
 	Env string
+	// Completion is a value-completion hint, recorded by WriteSchema. It is
+	// not used by WriteCompletion or Options.Completion.
+	Completion Completion
 	// Validator receives the raw text before the kind conversion. It returns
 	// "" to accept and a message to reject.
 	Validator func(string) string
@@ -192,9 +283,13 @@ type Positional struct {
 	// Validator receives the raw token before the kind conversion. It returns
 	// "" to accept and a message to reject.
 	Validator func(string) string
+	// Completion is a value-completion hint, recorded by WriteSchema. It is
+	// not used by WriteCompletion or Options.Completion.
+	Completion Completion
 
 	// values are the words a completion script offers for the positional.
-	// Only the completion built-in sets it: the tree has no completion hints.
+	// Only the completion built-in sets it; the scripts do not read
+	// Completion.
 	values []string
 }
 
