@@ -2,8 +2,7 @@
 
 etcli-go is a small Go library with no dependency outside the standard
 library, so the loop is simple. The organization's code of conduct and
-security policy apply; GitHub links them from this repository once it is
-public.
+security policy apply; GitHub links them from this repository.
 
 ## Prerequisites
 
