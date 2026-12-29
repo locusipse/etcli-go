@@ -106,7 +106,7 @@ output calls `Parse` or `Dispatch` instead of `Run`.
 | Document | What it covers |
 |---|---|
 | [Quickstart](docs/quickstart.md) | Install, a program with two commands, its help and an error, and the test that checks its tree |
-| [Guides](docs/guides/README.md) | One task each: commands and groups, flags and arguments, handlers and typed arguments, errors and exit codes, help, organizing a CLI, testing a CLI |
+| [Guides](docs/guides/README.md) | One task each: commands and groups, flags and arguments, handlers and typed arguments, errors and exit codes, help, shell completions, organizing a CLI, testing a CLI |
 | [Examples](examples/) | The programs the quickstart and guides copy their code from; `go test ./...` runs them and checks their output |
 | [API reference](https://pkg.go.dev/github.com/locusipse/etcli-go) | Every exported name (`go doc github.com/locusipse/etcli-go`) |
 | [AGENTS.md](AGENTS.md) | Where each part of the code is, and the rules for changing it |
